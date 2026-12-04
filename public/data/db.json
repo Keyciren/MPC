@@ -1,5 +1,5 @@
 {
- "version": 56,
+ "version": 57,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -4920,10 +4920,9 @@
    "number": 11,
    "label": "Fecha 11",
    "dateOptions": [
-    "2026-12-04",
     "2026-12-05"
    ],
-   "finalDate": null,
+   "finalDate": "2026-12-05",
    "venue": "Santiago",
    "modality": "freezeout",
    "type": "normal",
