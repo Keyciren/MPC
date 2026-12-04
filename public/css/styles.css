@@ -359,3 +359,8 @@ textarea { width: 100%; resize: vertical; }
 .tbl tr.guest-row td:first-child { box-shadow: inset 4px 0 0 #b07dff; }
 .tbl tr.guest-row.gold td { background: linear-gradient(90deg, #3a3215, rgba(176, 125, 255, .2)); }
 .tbl.ranking td.as-guest { color: #c9a8ff; font-size: .85em; }
+.tbl.dealers td:nth-child(2) { position: relative; min-width: 70px; }
+.tbl.dealers .bar { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); height: 60%; width: calc(var(--w) * .6); background: rgba(242, 193, 78, .25); border-radius: 4px; }
+.tbl.dealers td:nth-child(2) b { position: relative; }
+.next-dealers { margin: 0; padding-left: 22px; }
+.next-dealers li { padding: 3px 0; }

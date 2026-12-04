@@ -489,3 +489,19 @@ test('miembros de cada temporada: solo quienes jugaron; en la temporada en curso
   assert.deepEqual(m.seasonMembers(db, 's1').map((p) => p.id), ['a'], 'el que entró después no aparece en la temporada 1');
   assert.deepEqual(m.seasonMembers(db, 's2').map((p) => p.id).sort(), ['a', 'nuevo']);
 });
+
+test('dealers: contador por temporada y siguientes disponibles', async () => {
+  const m = await import('../public/js/logic.js');
+  const mk = (n, dealers, status = 'finished', pts = { a: 9, b: 7, c: 5, d: 3 }) => ({ ...m.newTournament('s', n), id: 't' + n, status, dealerIds: dealers, imported: status === 'finished' ? { points: pts, winnerId: 'a' } : undefined });
+  const db = {
+    settings: { pointTables: m.defaultPointTables() },
+    players: ['a', 'b', 'c', 'd'].map((id) => ({ id, name: id.toUpperCase(), type: 'club' })),
+    seasons: [{ id: 's', name: 'Temporada 6' }],
+    tournaments: [mk(1, ['a', 'b']), mk(2, ['a', 'c'], 'finished', { a: 9, b: 7, c: 5 }), mk(3, [], 'planned'), mk(4, ['d'], 'planned')],
+  };
+  const d = m.dealerStats(db, 's');
+  const cnt = Object.fromEntries(d.rows.map((r) => [r.player.id, r.count]));
+  assert.deepEqual(cnt, { a: 2, b: 1, c: 1, d: 0 });
+  assert.deepEqual(d.next.map((r) => r.player.id), ['b', 'c', 'a'], 'd ya está asignado; b repartió antes que c');
+  assert.deepEqual(d.pending.map((t) => t.id), ['t3']);
+});

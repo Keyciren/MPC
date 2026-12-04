@@ -609,6 +609,37 @@ export function seasonMembers(db, seasonId) {
   return (db.players || []).filter((p) => ids.has(p.id) && p.type !== 'invitado');
 }
 
+// ---------- Dealers de la temporada ----------
+// Quién repartió en cada fecha: en las jugadas en la app, los crupieres de las mesas; si no, los del calendario.
+export function datesDealers(t) {
+  const fromTables = [...(t.tables || []), ...(t.tableDealers || []).map((d) => ({ dealer: d }))]
+    .map((tb) => tb && tb.dealer && tb.dealer.playerId)
+    .filter(Boolean);
+  return [...new Set(t.status === 'finished' && fromTables.length ? fromTables : t.dealerIds || [])];
+}
+
+// Contador por jugador (solo fechas jugadas) y orden de los siguientes disponibles: los que menos han repartido;
+// a igualdad, los que hace más tiempo no reparten y luego los que más juegan. Se excluye a quien ya está asignado
+// a una fecha próxima.
+export function dealerStats(db, seasonId) {
+  const ts = allSeasonTournaments(db, seasonId).filter((t) => !t.friendly);
+  const played = ts.filter((t) => t.status === 'finished');
+  const upcoming = ts.filter((t) => t.status !== 'finished');
+  const members = seasonMembers(db, seasonId).filter((p) => p.active !== false);
+  const rows = members.map((p) => {
+    const dates = played.filter((t) => datesDealers(t).includes(p.id));
+    const assigned = upcoming.filter((t) => (t.dealerIds || []).includes(p.id));
+    const attended = played.filter((t) => attendedIds(t).includes(p.id)).length;
+    return { player: p, count: dates.length, dates, last: dates.length ? Math.max(...dates.map((t) => t.number)) : 0, assigned, attended };
+  });
+  rows.sort((a, b) => b.count - a.count || a.player.name.localeCompare(b.player.name));
+  const next = rows
+    .filter((r) => !r.assigned.length)
+    .sort((a, b) => a.count - b.count || a.last - b.last || b.attended - a.attended || a.player.name.localeCompare(b.player.name));
+  const pending = upcoming.filter((t) => !(t.dealerIds || []).length);
+  return { rows, next, pending };
+}
+
 export function seasonFinished(db, seasonId) {
   const ts = seasonTournaments(db, seasonId);
   return ts.length > 0 && ts.every((t) => t.status === 'finished');

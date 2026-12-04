@@ -55,6 +55,7 @@ import {
   bountyPoints,
   bountyTargetFor,
   resetTournament,
+  dealerStats,
   allSeasonTournaments,
   newFriendly,
   importedPositions,
@@ -322,6 +323,7 @@ export function seasonAdminView(q) {
       <p class="muted small">Agrega opciones de fecha con el selector y luego haz clic sobre una opción para dejarla como fecha final (queda destacada).</p>
       <div class="table-wrap"><table class="tbl cal-edit"><thead><tr><th>Fecha</th><th>Opciones / Día final</th><th>Sede</th><th>Formato</th><th>Dealers</th><th>Estado</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     </div>
+    ${isCurrent ? dealersPanel(season) : ''}
     <div class="panel"><h3>Valores y fichas de la temporada</h3>
       <p class="muted small">Cada fecha copia estos valores al prepararla; después se pueden ajustar solo para esa fecha.</p>
       <div class="form-grid">
@@ -389,6 +391,10 @@ export function seasonAdminView(q) {
       const cur = root.querySelector('[data-current]');
       if (cur) cur.onclick = () => mutate((db) => (db.settings.currentSeasonId = season.id)).catch(() => {});
       root.querySelector('[data-newseason]').onclick = () => newSeason();
+      on(root, '[data-assigndealers]', 'click', (b) => {
+        const ids = b.dataset.ids.split(',');
+        mutate((db) => (db.tournaments.find((t) => t.id === b.dataset.assigndealers).dealerIds = ids), { silent: false }).catch(() => {});
+      });
       root.querySelector('[data-newfriendly]').onclick = () =>
         mutate((db) => db.tournaments.push(newFriendly(db, season.id)), { silent: false }).catch(() => {});
       on(root, '[data-delfriendly]', 'click', async (b) => {
@@ -437,6 +443,38 @@ export function seasonAdminView(q) {
       });
     },
   };
+}
+
+// Contador de dealers de la temporada en curso y siguientes disponibles
+function dealersPanel(season) {
+  const d = dealerStats(S.db, season.id);
+  // propuesta: de a dos, en orden, para cada fecha próxima que aún no tiene dealers
+  const proposals = d.pending.map((t, i) => ({ t, ids: d.next.slice(i * 2, i * 2 + 2).map((r) => r.player.id) })).filter((x) => x.ids.length === 2);
+  const maxCount = Math.max(1, ...d.rows.map((r) => r.count));
+  return `<div class="panel"><h3>🃏 Dealers de la temporada</h3>
+    <div class="grid2 dealers-grid">
+      <div><div class="table-wrap"><table class="tbl dealers">
+        <thead><tr><th>Jugador</th><th>Veces</th><th>Fechas</th><th>Próxima</th></tr></thead>
+        <tbody>${d.rows
+          .map(
+            (r) => `<tr><td>${esc(r.player.nickname || r.player.name)}</td><td><span class="bar" style="--w:${(r.count / maxCount) * 100}%"></span><b>${r.count}</b></td>
+            <td class="small muted">${r.dates.map((t) => 'F' + t.number).join(', ') || '—'}</td><td class="small">${r.assigned.map((t) => esc(t.label)).join(', ')}</td></tr>`
+          )
+          .join('')}</tbody></table></div>
+        <p class="small muted">Cuenta las fechas ya jugadas: en las jugadas en la app, los crupieres de las mesas; en las demás, los dealers del calendario.</p></div>
+      <div><h4>Siguientes disponibles</h4>
+        <ol class="next-dealers">${d.next
+          .slice(0, 8)
+          .map((r) => `<li><b>${esc(r.player.nickname || r.player.name)}</b> <span class="muted small">— ${r.count === 0 ? 'no ha repartido' : `${r.count} ${r.count === 1 ? 'vez' : 'veces'}, última F${r.last}`} · jugó ${r.attended}</span></li>`)
+          .join('')}</ol>
+        <p class="small muted">Orden: los que menos han repartido; a igualdad, los que hace más tiempo no reparten y luego los que más juegan. No incluye a quien ya está asignado a una fecha próxima.</p>
+        ${proposals
+          .map(
+            (x) => `<div class="row wrap mt"><span>${esc(x.t.label)}: <b>${x.ids.map((id) => esc(pname(id))).join(' y ')}</b></span><button class="btn sm" data-assigndealers="${x.t.id}" data-ids="${x.ids.join(',')}">Asignar</button></div>`
+          )
+          .join('')}
+      </div>
+    </div></div>`;
 }
 
 async function newSeason() {
