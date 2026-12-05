@@ -1,5 +1,5 @@
 {
- "version": 64,
+ "version": 65,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -4970,7 +4970,7 @@
      "playerId": "p_joan",
      "rebuys": 0,
      "addon": false,
-     "luckyLoser": false
+     "luckyLoser": true
     },
     {
      "playerId": "p_julio",
@@ -5000,7 +5000,7 @@
      "playerId": "p_miguel",
      "rebuys": 0,
      "addon": false,
-     "luckyLoser": false
+     "luckyLoser": true
     },
     {
      "playerId": "p_rene_lander",
@@ -5018,7 +5018,7 @@
      "playerId": "p_xelo",
      "rebuys": 0,
      "addon": false,
-     "luckyLoser": false
+     "luckyLoser": true
     },
     {
      "playerId": "pmxarzvu5z0hnka",
@@ -5062,7 +5062,56 @@
      ]
     }
    ],
-   "events": [],
+   "events": [
+    {
+     "id": "emxazyqhqt7jsiz",
+     "type": "bust",
+     "playerId": "p_miguel",
+     "byPlayerId": null,
+     "playerCards": [],
+     "byCards": [],
+     "board": [],
+     "street": "",
+     "allInPlayerId": "p_miguel",
+     "notes": "",
+     "image": null,
+     "outcome": "luckyloser",
+     "level": 4,
+     "ts": 1796510499786
+    },
+    {
+     "id": "emxazyvl9u539bb",
+     "type": "bust",
+     "playerId": "p_joan",
+     "byPlayerId": null,
+     "playerCards": [],
+     "byCards": [],
+     "board": [],
+     "street": "",
+     "allInPlayerId": "p_joan",
+     "notes": "",
+     "image": null,
+     "outcome": "luckyloser",
+     "level": 4,
+     "ts": 1796510507240
+    },
+    {
+     "id": "emxazz242rc90nd",
+     "type": "bust",
+     "playerId": "p_xelo",
+     "byPlayerId": null,
+     "playerCards": [],
+     "byCards": [],
+     "board": [],
+     "street": "",
+     "allInPlayerId": "p_xelo",
+     "notes": "",
+     "image": null,
+     "outcome": "luckyloser",
+     "level": 4,
+     "ts": 1796510514131
+    }
+   ],
    "jackpots": [],
    "bonus": [],
    "status": "running",
