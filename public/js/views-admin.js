@@ -20,6 +20,7 @@ import {
   publish,
 } from './core.js';
 import { CONFIG } from './config.js';
+import { clockAlerts } from './sound.js';
 import { downloadWord } from './word.js';
 import {
   uid,
@@ -893,23 +894,6 @@ function bindMoveSelects(root, t) {
 }
 
 // --- En vivo
-let beepCtx;
-function beep() {
-  try {
-    beepCtx = beepCtx || new AudioContext();
-    [0, 0.25, 0.5].forEach((d) => {
-      const o = beepCtx.createOscillator();
-      const g = beepCtx.createGain();
-      o.connect(g);
-      g.connect(beepCtx.destination);
-      o.frequency.value = 880;
-      g.gain.value = 0.2;
-      o.start(beepCtx.currentTime + d);
-      o.stop(beepCtx.currentTime + d + 0.15);
-    });
-  } catch {}
-}
-
 function liveTab(t) {
   const c = t.config;
   const st = entryState(t);
@@ -1033,10 +1017,8 @@ function liveTab(t) {
       if (!el) return;
       const now = clockState(S.db.tournaments.find((x) => x.id === t.id));
       el.textContent = fmt(now.remaining);
-      if (running && now.running && now.remaining <= 0 && !S.saving) {
-        beep();
-        clockAction(t.id, 'next');
-      }
+      if (running) clockAlerts(t.id, now);
+      if (running && now.running && now.remaining <= 0 && !S.saving) clockAction(t.id, 'next');
     },
     bind(root) {
       on(root, '[data-clk]', 'click', (b) => clockAction(t.id, b.dataset.clk));

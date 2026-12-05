@@ -1,5 +1,6 @@
+import { clockAlerts, announceTv } from './sound.js';
 import { S, loadDb, isAdmin, logout, setRerender, esc, toast, publish, fetchPublished, CONFIG, checkRemote, adoptRemote, confirmDlg, login } from './core.js';
-import { tvView, historyView, homeView, calendarView, tournamentView, rankingView, pointsView, statsView, bindTabs, clockState, fmtMs } from './views-public.js';
+import { bindSound, tvView, historyView, homeView, calendarView, tournamentView, rankingView, pointsView, statsView, bindTabs, clockState, fmtMs } from './views-public.js';
 import { loginView, playersView, seasonAdminView, pointsAdminView, tournamentAdminView, settingsView, cobrosView } from './views-admin.js';
 
 const main = document.getElementById('main');
@@ -93,6 +94,7 @@ function render() {
   document.body.classList.toggle('tv-mode', !!current.tv); // pantalla completa: sin menú
   bindTabs(main);
   if (current.bind) current.bind(main);
+  bindSound(main);
   window.scrollTo(0, y);
 }
 
@@ -121,6 +123,8 @@ setInterval(() => {
     if (t && t.config) {
       const cs = clockState(t);
       el.textContent = fmtMs(cs.remaining);
+      if (current.tv) announceTv();
+      clockAlerts(t.id, cs, { isTv: !!current.tv });
       // en la pantalla, al cambiar de nivel se vuelve a dibujar (ciegas, próximo nivel, recompra)
       if (current.tv && el.dataset.level !== undefined && Number(el.dataset.level) !== cs.level) render();
       el.dataset.level = cs.level;

@@ -1,3 +1,4 @@
+import { soundOn, soundReady, setSound, play } from './sound.js';
 import { S, esc, cardsHtml, imgHtml, fmtDate, pname, currentSeason, on, isAdmin, playerById } from './core.js';
 import {
   ranking,
@@ -228,7 +229,7 @@ export function clockHtml(t) {
     ${cs.lv.break ? '<div class="blinds">Descanso</div>' : `<div class="blinds">${n(cs.lv.sb)} / ${n(cs.lv.bb)}${cs.lv.ante ? ` <small>ante ${n(cs.lv.ante)}</small>` : ''}</div>`}
     ${cs.nextIsBreak ? `<div class="nextlvl">Luego: descanso de ${cfg.levels[cs.level + 1].minutes} min</div>` : cs.next ? `<div class="nextlvl">Próximo: ${n(cs.next.sb)} / ${n(cs.next.bb)}${cs.next.ante ? ` · ante ${n(cs.next.ante)}` : ''}</div>` : ''}
     ${t.modality === 'rebuy' ? `<div class="rebuy-flag ${rebuyOpen ? 'open' : 'closed'}">${rebuyOpen ? `Recompra abierta hasta el nivel ${cfg.rebuyUntilLevel}` : 'Periodo de recompra cerrado'}</div>` : ''}
-    <div class="mt"><a class="btn xs ghost" href="#/pantalla" target="_blank" rel="noopener" title="Abre la pantalla del torneo en otra pestaña o ventana (para la TV)">📺 Abrir pantalla</a></div>
+    <div class="mt row center wrap"><a class="btn xs ghost" href="#/pantalla" target="_blank" rel="noopener" title="Abre la pantalla del torneo en otra pestaña o ventana (para la TV)">📺 Abrir pantalla</a>${soundButton().replace('btn sm', 'btn xs')}</div>
   </div>`;
 }
 
@@ -449,7 +450,20 @@ export function tvView() {
   };
 }
 function tvButtons() {
-  return `<div class="tv-buttons"><button class="btn sm ghost" data-fs>⛶ Pantalla completa</button><a class="btn sm ghost" href="#/">Salir</a></div>`;
+  return `<div class="tv-buttons">${soundButton()}<button class="btn sm ghost" data-fs>⛶ Pantalla completa</button><a class="btn sm ghost" href="#/">Salir</a></div>`;
+}
+export function soundButton() {
+  const on = soundOn();
+  return `<button class="btn sm ${on && soundReady() ? 'ghost' : ''}" data-sound title="Avisos: 1 minuto antes, cuenta regresiva 3-2-1 y alarma al cambiar de ciegas">${on ? (soundReady() ? '🔊 Sonido activado' : '🔊 Activar sonido') : '🔇 Sonido apagado'}</button>`;
+}
+export function bindSound(root) {
+  on(root, '[data-sound]', 'click', (b) => {
+    const wasOn = soundOn() && soundReady();
+    setSound(!wasOn);
+    if (!wasOn) play('count');
+    b.outerHTML = soundButton();
+    bindSound(root);
+  });
 }
 function bindTv(root) {
   const fs = root.querySelector('[data-fs]');

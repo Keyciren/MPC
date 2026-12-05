@@ -25,7 +25,7 @@
       css.rel = 'stylesheet';
       css.href = 'css/styles.css?v=' + v;
       document.head.appendChild(css);
-      var mods = ['app', 'core', 'logic', 'store', 'config', 'views-public', 'views-admin', 'word'];
+      var mods = ['app', 'core', 'logic', 'store', 'config', 'views-public', 'views-admin', 'word', 'sound'];
       var imports = {};
       mods.forEach(function (m) {
         imports[new URL('js/' + m + '.js', location.href).href] = new URL('js/' + m + '.js?v=' + v, location.href).href;
