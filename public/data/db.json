@@ -1,5 +1,5 @@
 {
- "version": 71,
+ "version": 72,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -4988,7 +4988,7 @@
      "playerId": "p_kc",
      "rebuys": 0,
      "addon": false,
-     "luckyLoser": false
+     "luckyLoser": true
     },
     {
      "playerId": "p_meli",
@@ -5126,6 +5126,22 @@
      "outcome": "luckyloser",
      "level": 6,
      "ts": 1796513596308
+    },
+    {
+     "id": "emxb2o4ugt05tli",
+     "type": "bust",
+     "playerId": "p_kc",
+     "byPlayerId": null,
+     "playerCards": [],
+     "byCards": [],
+     "board": [],
+     "street": "",
+     "allInPlayerId": "p_kc",
+     "notes": "",
+     "image": null,
+     "outcome": "luckyloser",
+     "level": 8,
+     "ts": 1796515044151
     }
    ],
    "jackpots": [],
