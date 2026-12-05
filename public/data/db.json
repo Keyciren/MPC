@@ -1,5 +1,5 @@
 {
- "version": 59,
+ "version": 60,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5027,11 +5027,45 @@
      "luckyLoser": false
     }
    ],
-   "tables": [],
+   "tables": [
+    {
+     "id": "mesa1",
+     "number": 1,
+     "dealer": {
+      "playerId": "p_rene_lander"
+     },
+     "seats": [
+      "p_rene_lander",
+      "p_andres",
+      "p_billy",
+      "p_joan",
+      "p_carlos",
+      "p_serrano",
+      "p_xelo",
+      "p_miguel"
+     ]
+    },
+    {
+     "id": "mesa2",
+     "number": 2,
+     "dealer": {
+      "playerId": "p_edgar"
+     },
+     "seats": [
+      "p_edgar",
+      "p_kari",
+      "p_julio",
+      "p_guillermo",
+      "p_meli",
+      "p_kc",
+      "pmxarzvu5z0hnka"
+     ]
+    }
+   ],
    "events": [],
    "jackpots": [],
    "bonus": [],
-   "status": "setup",
+   "status": "running",
    "config": {
     "currency": "$",
     "fee": 1000,
@@ -5260,7 +5294,7 @@
     ],
     "luckyLoserAllowed": true
    },
-   "bountyPlayerId": "p_andres",
+   "bountyPlayerId": "p_kc",
    "tableDealers": [
     {
      "playerId": "p_rene_lander"
@@ -5268,7 +5302,14 @@
     {
      "playerId": "p_edgar"
     }
-   ]
+   ],
+   "startedAt": 1796504078479,
+   "initialTables": 2,
+   "clock": {
+    "level": 0,
+    "running": false,
+    "remaining": 1200000
+   }
   },
   {
    "id": "s6t12",
