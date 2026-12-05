@@ -87,6 +87,16 @@ export function logout() {
   localStorage.removeItem('mpc_gh_token');
 }
 
+// Pestañas del mismo navegador: la pantalla del torneo en otra ventana se actualiza al instante
+const tabs = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('mpc-club') : null;
+if (tabs)
+  tabs.onmessage = (e) => {
+    if (e.data && e.data.type === 'db' && e.data.db && (!S.db || (e.data.db.version || 0) >= (S.db.version || 0))) {
+      S.db = e.data.db;
+      rerender();
+    }
+  };
+
 let rerender = () => {};
 export function setRerender(fn) {
   rerender = fn;
@@ -106,6 +116,7 @@ export async function mutate(fn, { silent = true } = {}) {
     S.saving = true;
     await local.set('db', draft);
     await local.set('dirty', true);
+    if (tabs) tabs.postMessage({ type: 'db', db: draft });
     if (!silent) toast('Guardado');
   } catch (e) {
     toast('No se pudo guardar en este navegador: ' + e.message, 'error');

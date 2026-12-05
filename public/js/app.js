@@ -1,5 +1,5 @@
 import { S, loadDb, isAdmin, logout, setRerender, esc, toast, publish, fetchPublished, CONFIG, checkRemote, adoptRemote, confirmDlg, login } from './core.js';
-import { historyView, homeView, calendarView, tournamentView, rankingView, pointsView, statsView, bindTabs, clockState, fmtMs } from './views-public.js';
+import { tvView, historyView, homeView, calendarView, tournamentView, rankingView, pointsView, statsView, bindTabs, clockState, fmtMs } from './views-public.js';
 import { loginView, playersView, seasonAdminView, pointsAdminView, tournamentAdminView, settingsView, cobrosView } from './views-admin.js';
 
 const main = document.getElementById('main');
@@ -23,6 +23,7 @@ function route() {
   if (a === 'puntajes') return pointsView();
   if (a === 'estadisticas') return statsView(q);
   if (a === 'historial') return historyView();
+  if (a === 'pantalla') return tvView();
   if (a === 'login') return loginView();
   if (a === 'admin') {
     if (!isAdmin()) return loginView();
@@ -89,6 +90,7 @@ function render() {
     current = { html: `<div class="panel warn"><p>Ocurrió un error mostrando esta página.</p><pre class="small">${esc(e.stack || e.message)}</pre></div>` };
   }
   main.innerHTML = current.html;
+  document.body.classList.toggle('tv-mode', !!current.tv); // pantalla completa: sin menú
   bindTabs(main);
   if (current.bind) current.bind(main);
   window.scrollTo(0, y);
@@ -113,15 +115,25 @@ setInterval(() => {
   if (current.tick) return current.tick(main);
   const el = main.querySelector('[data-time]');
   const { parts } = parseHash();
-  if (el && parts[0] === 'torneo') {
-    const t = S.db.tournaments.find((x) => x.id === parts[1]);
-    if (t && t.config) el.textContent = fmtMs(clockState(t).remaining);
+  const tid = el && (el.dataset.tid || (parts[0] === 'torneo' ? parts[1] : null));
+  if (el && tid) {
+    const t = S.db.tournaments.find((x) => x.id === tid);
+    if (t && t.config) {
+      const cs = clockState(t);
+      el.textContent = fmtMs(cs.remaining);
+      // en la pantalla, al cambiar de nivel se vuelve a dibujar (ciegas, próximo nivel, recompra)
+      if (current.tv && el.dataset.level !== undefined && Number(el.dataset.level) !== cs.level) render();
+      el.dataset.level = cs.level;
+    }
   }
 }, 500);
 
-// Jugadores: revisan cada 30 s si el administrador publicó algo nuevo
+// Jugadores: revisan cada 30 s (cada 10 s en la pantalla del torneo) si el administrador publicó algo nuevo
+let pollTick = 0;
 setInterval(async () => {
+  pollTick++;
   if (isAdmin() || !S.db || document.hidden) return;
+  if (!(current && current.tv) && pollTick % 3) return;
   if (document.querySelector('.modal-back')) return;
   try {
     const pub = await fetchPublished();
@@ -131,7 +143,7 @@ setInterval(async () => {
       render();
     }
   } catch {}
-}, 30000);
+}, 10000);
 
 // Administrador: revisa cada minuto si se publicó algo más nuevo desde otro lugar
 setInterval(() => {

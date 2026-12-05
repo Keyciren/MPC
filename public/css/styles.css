@@ -364,3 +364,52 @@ textarea { width: 100%; resize: vertical; }
 .tbl.dealers td:nth-child(2) b { position: relative; }
 .next-dealers { margin: 0; padding-left: 22px; }
 .next-dealers li { padding: 3px 0; }
+
+/* ---------- Pantalla del torneo (TV / proyector) ---------- */
+body.tv-mode .nav { display: none; }
+body.tv-mode .main { max-width: none; padding: 0; }
+body.tv-mode { background: #06110c; overflow: hidden; }
+.tv { height: 100vh; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1.2vw; padding: 1.4vw 1.6vw; color: #fff; }
+.tv-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.5vw; }
+.tv-brand { font-weight: 800; color: var(--accent); font-size: clamp(16px, 1.8vw, 34px); }
+.tv-title { font-size: clamp(14px, 1.5vw, 28px); font-weight: 700; }
+.tv-buttons { margin-left: auto; display: flex; gap: 8px; opacity: .55; }
+.tv-buttons:hover { opacity: 1; }
+:fullscreen .tv-buttons { display: none; }
+.tv-clock { background: radial-gradient(ellipse at center, #17503d, #0d2a1f); border: 1px solid var(--line); border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2vw; min-height: 0; }
+.tv-level { font-size: clamp(18px, 2.6vw, 52px); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.tv-time { font-size: clamp(80px, 15vw, 320px); font-weight: 800; line-height: .95; font-variant-numeric: tabular-nums; margin: .5vw 0 1vw; }
+.tv.on-break .tv-time { color: var(--accent); }
+.tv-blinds { font-size: clamp(40px, 7vw, 150px); font-weight: 800; color: var(--accent); line-height: 1; }
+.tv-ante { font-size: clamp(20px, 2.6vw, 56px); font-weight: 700; margin-top: .4vw; }
+.tv-next { font-size: clamp(16px, 2vw, 40px); color: var(--muted); margin-top: 1.2vw; }
+.tv-flag { margin-top: 1vw; padding: .3vw 1.2vw; border-radius: 999px; font-size: clamp(14px, 1.4vw, 28px); }
+.tv-flag.open { background: #155d3e; }
+.tv-flag.closed { background: #5c1f21; }
+.tv-paused { margin-top: 1vw; font-size: clamp(16px, 1.8vw, 36px); color: #ffd36b; animation: pulse 1.6s infinite; border-radius: 10px; padding: .2vw 1vw; }
+.tv-side { display: flex; flex-direction: column; gap: 1vw; min-height: 0; overflow: hidden; }
+.tv-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8vw; }
+.tv-stats > div, .tv-prizes > div { background: #0f2a20; border: 1px solid var(--line); border-radius: 14px; padding: .7vw; text-align: center; }
+.tv-stats b { display: block; font-size: clamp(20px, 2.6vw, 54px); color: var(--accent); line-height: 1.1; }
+.tv-stats span, .tv-prizes span { font-size: clamp(11px, 1vw, 20px); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.tv-prizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: .6vw; }
+.tv-prizes b { display: block; font-size: clamp(14px, 1.7vw, 34px); }
+.tv-prizes .first { border-color: var(--accent); background: linear-gradient(180deg, #3a3215, #0f2a20); }
+.tv-bounty { background: #2c1f3d; border: 1px solid #6b4bb3; border-radius: 12px; padding: .5vw 1vw; font-size: clamp(14px, 1.5vw, 30px); }
+.tv-tables { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: .8vw; min-height: 0; overflow: hidden; align-content: start; }
+.tv-table { background: radial-gradient(ellipse at center, #1a8a5a, #0d5236); border: .35vw solid #5a3a1e; border-radius: 22px; padding: .7vw 1vw; min-height: 0; }
+.tv-table.final { border-color: #c9a227; }
+.tv-table h3 { margin: 0 0 .4vw; font-size: clamp(16px, 1.6vw, 32px); }
+.tv-table h3 small { font-weight: 400; color: #c7ead8; }
+.tv-table ol { list-style: none; margin: 0; padding: 0; columns: 1; }
+.tv-table li { font-size: clamp(13px, 1.25vw, 26px); padding: .15vw 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-table .seat { min-width: 1.6em; height: 1.6em; line-height: 1.6em; font-size: .7em; }
+.tv-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; grid-template-columns: none; }
+.tv-empty h1 { font-size: clamp(28px, 4vw, 80px); }
+@media (max-width: 900px), (orientation: portrait) {
+  body.tv-mode { overflow: auto; }
+  .tv { height: auto; min-height: 100vh; grid-template-columns: 1fr; }
+  .tv-time { font-size: 26vw; }
+  .tv-blinds { font-size: 12vw; }
+  .tv-tables { --cols: 2 !important; }
+}

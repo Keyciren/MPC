@@ -228,6 +228,7 @@ export function clockHtml(t) {
     ${cs.lv.break ? '<div class="blinds">Descanso</div>' : `<div class="blinds">${n(cs.lv.sb)} / ${n(cs.lv.bb)}${cs.lv.ante ? ` <small>ante ${n(cs.lv.ante)}</small>` : ''}</div>`}
     ${cs.nextIsBreak ? `<div class="nextlvl">Luego: descanso de ${cfg.levels[cs.level + 1].minutes} min</div>` : cs.next ? `<div class="nextlvl">Próximo: ${n(cs.next.sb)} / ${n(cs.next.bb)}${cs.next.ante ? ` · ante ${n(cs.next.ante)}` : ''}</div>` : ''}
     ${t.modality === 'rebuy' ? `<div class="rebuy-flag ${rebuyOpen ? 'open' : 'closed'}">${rebuyOpen ? `Recompra abierta hasta el nivel ${cfg.rebuyUntilLevel}` : 'Periodo de recompra cerrado'}</div>` : ''}
+    <div class="mt"><a class="btn xs ghost" href="#/pantalla" target="_blank" rel="noopener" title="Abre la pantalla del torneo en otra pestaña o ventana (para la TV)">📺 Abrir pantalla</a></div>
   </div>`;
 }
 
@@ -392,6 +393,71 @@ export function importedTournament(t) {
         (r) => `<tr class="${pos[r.playerId] === 1 ? 'gold' : ''} ${r.guest ? 'guest-row' : ''}"><td class="nowrap"><b>${pos[r.playerId] ? pos[r.playerId] + '°' : '<span class="muted">—</span>'}</b>${pos[r.playerId] === 1 ? ' 🏆' : ''}</td><td>${r.guest ? `${esc(r.playerId.startsWith('g:') ? r.playerId.slice(2) : pname(r.playerId))}${(finT[r.playerId] || {}).alias ? ` <span class="muted">(${esc(finT[r.playerId].alias)})</span>` : ''} <span class="tag guest">invitado</span>` : `${esc(pname(r.playerId))}${(finT[r.playerId] || {}).alias ? ` <span class="muted">(${esc(finT[r.playerId].alias)})</span>` : ''}`}${ib && r.playerId === ib.hunter ? ' <span class="pill bounty" title="Ganó el punto extra por eliminar al bounty">🎯 +1 bounty</span>' : ''}${r.playerId === target ? ' <span class="tag">era el bounty</span>' : ''}</td><td>${r.guest ? '<span class="muted" title="Los invitados no suman puntos">—</span>' : `<b>${r.points}</b>`}${ib && r.playerId === ib.hunter ? ' <small class="muted">(incluye +1)</small>' : ''}</td>${showPrize ? `<td>${r.prize ? money(r.prize, cur) : ''}</td>` : ''}${Object.keys(im.kills || {}).length ? `<td>${r.kills || ''}</td>` : ''}</tr>`
       )
       .join('')}</tbody></table></div></div>`;
+}
+
+// ---------- Pantalla del torneo en curso (para TV o proyector) ----------
+export function tvView() {
+  const live = [...S.db.tournaments].filter((t) => t.status === 'running').sort((a, b) => (b.startedAt || 0) - (a.startedAt || 0))[0];
+  if (!live) {
+    const season = currentSeason();
+    const next = season && seasonTournaments(S.db, season.id).find((t) => t.status !== 'finished');
+    return {
+      tv: true,
+      html: `<div class="tv tv-empty"><div class="tv-brand">♠ ${esc(S.db.settings.clubName)}</div><h1>No hay un torneo en juego</h1>${
+        next ? `<p>Próxima: <b>${esc(next.label)}</b>${next.finalDate ? ' · ' + fmtDate(next.finalDate) : ''}</p>` : ''
+      }<p class="muted">Esta pantalla mostrará el reloj apenas comience la fecha.</p>${tvButtons()}</div>`,
+      bind: bindTv,
+    };
+  }
+  const t = live;
+  const cfg = t.config;
+  const cs = clockState(t);
+  const tot = totals(t, cfg);
+  const pz = prizes(tot.pool, prizePercentsOf(t, cfg), cfg.roundTo);
+  const alive = new Set(alivePlayers(t).map((e) => e.playerId));
+  const n = (v) => Number(v || 0).toLocaleString('es-CL');
+  const rebuyOpen = rebuyOpenAt(cfg, t.modality, cs.level);
+  const llOpen = t.modality === 'freezeout' && cfg.luckyLoserAllowed && cs.round && (!cfg.luckyLoserUntilLevel || cs.round <= cfg.luckyLoserUntilLevel);
+  const tables = (t.tables || []).map((tb) => ({ tb, seats: tb.seats.map((p, i) => ({ p, seat: i + 1 })).filter((x) => alive.has(x.p)) })).filter((x) => x.seats.length);
+  const bountyName = t.bountyPlayerId && alive.has(t.bountyPlayerId) ? pname(t.bountyPlayerId) : null;
+  return {
+    tv: true,
+    html: `<div class="tv ${cs.lv.break ? 'on-break' : ''}">
+      <header class="tv-top"><div class="tv-brand">♠ ${esc(S.db.settings.clubName)}</div><div class="tv-title">${esc(t.label)} ${badges(t)}</div>${tvButtons()}</header>
+      <section class="tv-clock">
+        <div class="tv-level">${cs.lv.break ? '☕ Descanso' : `Nivel ${cs.round}`}</div>
+        <div class="tv-time" data-time data-tid="${t.id}">${fmtMs(cs.remaining)}</div>
+        ${cs.lv.break ? '<div class="tv-blinds">Descanso</div>' : `<div class="tv-blinds">${n(cs.lv.sb)} / ${n(cs.lv.bb)}</div>${cs.lv.ante ? `<div class="tv-ante">Ante ${n(cs.lv.ante)}</div>` : ''}`}
+        <div class="tv-next">${cs.nextIsBreak ? `Luego: descanso de ${cfg.levels[cs.level + 1].minutes} min` : cs.next ? `Próximo nivel: ${n(cs.next.sb)} / ${n(cs.next.bb)}${cs.next.ante ? ` · ante ${n(cs.next.ante)}` : ''}` : 'Último nivel'}</div>
+        ${t.modality === 'rebuy' ? `<div class="tv-flag ${rebuyOpen ? 'open' : 'closed'}">${rebuyOpen ? `Recompra abierta hasta el nivel ${cfg.rebuyUntilLevel}` : 'Recompra cerrada'}</div>` : ''}
+        ${t.modality === 'freezeout' && cfg.luckyLoserAllowed ? `<div class="tv-flag ${llOpen ? 'open' : 'closed'}">${llOpen ? `Lucky loser hasta el nivel ${cfg.luckyLoserUntilLevel}` : 'Lucky loser cerrado'}</div>` : ''}
+        ${cs.running ? '' : '<div class="tv-paused">⏸ Reloj en pausa</div>'}
+      </section>
+      <aside class="tv-side">
+        <div class="tv-stats"><div><b>${tot.alive}/${tot.n}</b><span>jugadores</span></div><div><b>${n(tot.avgStack)}</b><span>stack promedio</span></div><div><b>${money(tot.pool, cfg.currency)}</b><span>pozo</span></div></div>
+        <div class="tv-prizes">${pz.map((p, i) => `<div class="${i === 0 ? 'first' : ''}"><span>${i + 1}°</span><b>${money(p, cfg.currency)}</b></div>`).join('')}</div>
+        ${bountyName ? `<div class="tv-bounty">🎯 Bounty: <b>${esc(bountyName)}</b></div>` : ''}
+        <div class="tv-tables" style="--cols:${Math.min(tables.length, 3) || 1}">${tables
+          .map(
+            ({ tb, seats }) => `<div class="tv-table ${tb.final ? 'final' : ''}"><h3>${tb.final ? 'Mesa final' : 'Mesa ' + tb.number} <small>${seats.length}</small></h3>
+            <ol>${seats.map(({ p, seat }) => `<li><span class="seat">${seat}</span>${esc(pname(p))}${tb.dealer && tb.dealer.playerId === p ? ' <span class="pill dealer">D</span>' : ''}${t.bountyPlayerId === p ? ' 🎯' : ''}</li>`).join('')}</ol></div>`
+          )
+          .join('')}</div>
+      </aside>
+    </div>`,
+    bind: bindTv,
+  };
+}
+function tvButtons() {
+  return `<div class="tv-buttons"><button class="btn sm ghost" data-fs>⛶ Pantalla completa</button><a class="btn sm ghost" href="#/">Salir</a></div>`;
+}
+function bindTv(root) {
+  const fs = root.querySelector('[data-fs]');
+  if (fs)
+    fs.onclick = () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
+    };
 }
 
 // ---------- Historial ----------
