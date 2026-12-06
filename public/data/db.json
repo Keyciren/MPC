@@ -1,5 +1,5 @@
 {
- "version": 93,
+ "version": 94,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5352,6 +5352,38 @@
      "outcome": "out",
      "level": 12,
      "ts": 1796525330890
+    },
+    {
+     "id": "emxb8w1kwkc8cc9",
+     "type": "bust",
+     "playerId": "p_kari",
+     "byPlayerId": "p_guillermo",
+     "playerCards": [
+      "Ah",
+      "9h"
+     ],
+     "byCards": [
+      "Js",
+      "Ad"
+     ],
+     "board": [
+      "Qd",
+      "Jh",
+      "6c",
+      "8h",
+      "5c"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_kari",
+     "notes": "Kari shortstack, Guille aislando la mano",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxb8xjoamw9n50.jpg",
+      "w": 1050,
+      "h": 1400
+     },
+     "outcome": "out",
+     "level": 13,
+     "ts": 1796525560376
     }
    ],
    "jackpots": [],
