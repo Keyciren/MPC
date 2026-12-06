@@ -1,5 +1,5 @@
 {
- "version": 86,
+ "version": 87,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5270,6 +5270,38 @@
      "outcome": "out",
      "level": 11,
      "ts": 1796522509624
+    },
+    {
+     "id": "emxb7tex85yfc6o",
+     "type": "bust",
+     "playerId": "pmxarzvu5z0hnka",
+     "byPlayerId": "p_miguel",
+     "playerCards": [
+      "6s",
+      "Js"
+     ],
+     "byCards": [
+      "Td",
+      "Ks"
+     ],
+     "board": [
+      "9d",
+      "9c",
+      "Kd",
+      "3s",
+      "6h"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "pmxarzvu5z0hnka",
+     "notes": "Subida de Miguel y Ariana va all in short",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxb7vlnjqhm5z4.jpg",
+      "w": 1050,
+      "h": 1400
+     },
+     "outcome": "out",
+     "level": 11,
+     "ts": 1796523791841
     }
    ],
    "jackpots": [],
