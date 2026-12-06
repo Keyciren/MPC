@@ -1,5 +1,5 @@
 {
- "version": 102,
+ "version": 103,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5512,6 +5512,38 @@
      "outcome": "out",
      "level": 15,
      "ts": 1796529256316
+    },
+    {
+     "id": "emxbb9mwok40vo1",
+     "type": "bust",
+     "playerId": "p_carlos",
+     "byPlayerId": "p_rene_lander",
+     "playerCards": [
+      "Ks",
+      "Js"
+     ],
+     "byCards": [
+      "Ad",
+      "Ac"
+     ],
+     "board": [
+      "Qd",
+      "7s",
+      "8c",
+      "Qh",
+      "Ah"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_carlos",
+     "notes": "Guerra de ciegas, Calico manda all in a la subida de Lander",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxbbbdfw8d0l2w.jpg",
+      "w": 1400,
+      "h": 1050
+     },
+     "outcome": "out",
+     "level": 15,
+     "ts": 1796529564073
     }
    ],
    "jackpots": [],
@@ -5759,8 +5791,8 @@
    "clock": {
     "level": 14,
     "running": true,
-    "remaining": 927901,
-    "endsAt": 1796530360389
+    "remaining": 1500000,
+    "endsAt": 1796530353905
    },
    "finalTableDrawn": true
   },
