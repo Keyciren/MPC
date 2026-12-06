@@ -1,5 +1,5 @@
 {
- "version": 97,
+ "version": 98,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5416,6 +5416,38 @@
      "outcome": "out",
      "level": 13,
      "ts": 1796527352045
+    },
+    {
+     "id": "emxbaj8m4u63q3n",
+     "type": "bust",
+     "playerId": "p_julio",
+     "byPlayerId": "p_rene_lander",
+     "playerCards": [
+      "Ad",
+      "9d"
+     ],
+     "byCards": [
+      "Kh",
+      "Ks"
+     ],
+     "board": [
+      "7s",
+      "Qh",
+      "Qc",
+      "Qs",
+      "8d"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_julio",
+     "notes": "Triple all in entre Lander, Edgar y Julio",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxbald416vt4i6.jpg",
+      "w": 1400,
+      "h": 1050
+     },
+     "outcome": "out",
+     "level": 14,
+     "ts": 1796528353392
     }
    ],
    "jackpots": [],
