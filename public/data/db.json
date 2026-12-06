@@ -1,5 +1,5 @@
 {
- "version": 79,
+ "version": 80,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5206,6 +5206,38 @@
      "outcome": "out",
      "level": 9,
      "ts": 1796520345530
+    },
+    {
+     "id": "emxb6q64nlo8rrc",
+     "type": "bust",
+     "playerId": "p_joan",
+     "byPlayerId": "p_miguel",
+     "playerCards": [
+      "5s",
+      "5h"
+     ],
+     "byCards": [
+      "As",
+      "8s"
+     ],
+     "board": [
+      "6c",
+      "Kh",
+      "9d",
+      "8h",
+      "Th"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_miguel",
+     "notes": "Joan se jugó el torneo en el flip",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxb6s41vw3r4re.jpg",
+      "w": 1050,
+      "h": 1400
+     },
+     "outcome": "out",
+     "level": 11,
+     "ts": 1796521948044
     }
    ],
    "jackpots": [],
