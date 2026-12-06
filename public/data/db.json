@@ -1,5 +1,5 @@
 {
- "version": 90,
+ "version": 91,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5029,36 +5029,22 @@
    ],
    "tables": [
     {
-     "id": "mesa1",
+     "id": "final",
      "number": 1,
+     "final": true,
      "dealer": {
       "playerId": "p_rene_lander"
      },
      "seats": [
       "p_rene_lander",
-      "p_andres",
-      "p_billy",
-      "p_joan",
       "p_carlos",
-      "p_serrano",
-      "p_xelo",
-      "p_miguel",
-      "pmxarzvu5z0hnka",
-      "p_kc"
-     ]
-    },
-    {
-     "id": "mesa2",
-     "number": 2,
-     "dealer": {
-      "playerId": "p_edgar"
-     },
-     "seats": [
+      "p_meli",
       "p_edgar",
       "p_kari",
       "p_julio",
+      "p_miguel",
       "p_guillermo",
-      "p_meli"
+      "p_kc"
      ]
     }
    ],
@@ -5334,6 +5320,38 @@
      "outcome": "out",
      "level": 12,
      "ts": 1796524337748
+    },
+    {
+     "id": "emxb8qh3ba8c0li",
+     "type": "bust",
+     "playerId": "p_billy",
+     "byPlayerId": "p_rene_lander",
+     "playerCards": [
+      "Ah",
+      "9c"
+     ],
+     "byCards": [
+      "7h",
+      "7c"
+     ],
+     "board": [
+      "6s",
+      "Td",
+      "8h",
+      "4s",
+      "9s"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_billy",
+     "notes": "En el river Billy celebra con el 9, pero René hizo escala",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxb8smp4ztufmo.jpg",
+      "w": 1050,
+      "h": 1400
+     },
+     "outcome": "out",
+     "level": 12,
+     "ts": 1796525330890
     }
    ],
    "jackpots": [],
@@ -5583,7 +5601,8 @@
     "running": true,
     "remaining": 1500000,
     "endsAt": 1796525369339
-   }
+   },
+   "finalTableDrawn": true
   },
   {
    "id": "s6t12",
