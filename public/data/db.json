@@ -1,5 +1,5 @@
 {
- "version": 89,
+ "version": 90,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5043,7 +5043,8 @@
       "p_serrano",
       "p_xelo",
       "p_miguel",
-      "pmxarzvu5z0hnka"
+      "pmxarzvu5z0hnka",
+      "p_kc"
      ]
     },
     {
@@ -5057,8 +5058,7 @@
       "p_kari",
       "p_julio",
       "p_guillermo",
-      "p_meli",
-      "p_kc"
+      "p_meli"
      ]
     }
    ],
@@ -5302,6 +5302,38 @@
      "outcome": "out",
      "level": 11,
      "ts": 1796523791841
+    },
+    {
+     "id": "emxb85ck1cmns42",
+     "type": "bust",
+     "playerId": "p_xelo",
+     "byPlayerId": "p_carlos",
+     "playerCards": [
+      "Ah",
+      "4h"
+     ],
+     "byCards": [
+      "As",
+      "Ks"
+     ],
+     "board": [
+      "5h",
+      "7h",
+      "3h",
+      "Js",
+      "Ad"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_xelo",
+     "notes": "Calico sigue haciendo la pega de chiplider",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxb87cr72s2apg.jpg",
+      "w": 1050,
+      "h": 1400
+     },
+     "outcome": "out",
+     "level": 12,
+     "ts": 1796524337748
     }
    ],
    "jackpots": [],
@@ -5548,9 +5580,9 @@
    "initialTables": 2,
    "clock": {
     "level": 11,
-    "running": false,
-    "remaining": 1079575,
-    "endsAt": null
+    "running": true,
+    "remaining": 1500000,
+    "endsAt": 1796525369339
    }
   },
   {
