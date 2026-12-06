@@ -1,5 +1,5 @@
 {
- "version": 98,
+ "version": 99,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5448,6 +5448,38 @@
      "outcome": "out",
      "level": 14,
      "ts": 1796528353392
+    },
+    {
+     "id": "emxbaqu716oo31k",
+     "type": "bust",
+     "playerId": "p_guillermo",
+     "byPlayerId": "p_rene_lander",
+     "playerCards": [
+      "Td",
+      "Jh"
+     ],
+     "byCards": [
+      "Kh",
+      "Qs"
+     ],
+     "board": [
+      "8s",
+      "Kd",
+      "Tc",
+      "6d",
+      "9s"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_guillermo",
+     "notes": "Guille va all in en el botón, Lander en la ciega grande",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxbasjxi3w6015.jpg",
+      "w": 1050,
+      "h": 1400
+     },
+     "outcome": "out",
+     "level": 14,
+     "ts": 1796528686697
     }
    ],
    "jackpots": [],
