@@ -1,5 +1,5 @@
 {
- "version": 100,
+ "version": 101,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5480,6 +5480,38 @@
      "outcome": "out",
      "level": 14,
      "ts": 1796528686697
+    },
+    {
+     "id": "emxbb2zdd8p6s78",
+     "type": "bust",
+     "playerId": "p_miguel",
+     "byPlayerId": "p_rene_lander",
+     "playerCards": [
+      "Ah",
+      "4d"
+     ],
+     "byCards": [
+      "8c",
+      "9c"
+     ],
+     "board": [
+      "Kh",
+      "6d",
+      "8d",
+      "Kc",
+      "9s"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_miguel",
+     "notes": "Miguel en la ciega completa el ríase de Lander y queda all in para hacer que explote la burbuja",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxbb4r08pjdlo0.jpg",
+      "w": 1400,
+      "h": 1050
+     },
+     "outcome": "out",
+     "level": 15,
+     "ts": 1796529256316
     }
    ],
    "jackpots": [],
