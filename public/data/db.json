@@ -1,5 +1,5 @@
 {
- "version": 76,
+ "version": 77,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5174,6 +5174,38 @@
      "outcome": "luckyloser",
      "level": 9,
      "ts": 1796516406985
+    },
+    {
+     "id": "emxb5qy2739yv6g",
+     "type": "bust",
+     "playerId": "p_serrano",
+     "byPlayerId": "p_carlos",
+     "playerCards": [
+      "4h",
+      "4d"
+     ],
+     "byCards": [
+      "Kd",
+      "Kc"
+     ],
+     "board": [
+      "5c",
+      "2h",
+      "9c",
+      "Jc",
+      "8c"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_serrano",
+     "notes": "Serrano no creyó en la fuerza de la mano de Calico y desde la ciega grande se jugó el torneo",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxb5ujikjl9csf.jpg",
+      "w": 1400,
+      "h": 1050
+     },
+     "outcome": "out",
+     "level": 9,
+     "ts": 1796520345530
     }
    ],
    "jackpots": [],
