@@ -1,5 +1,5 @@
 {
- "version": 96,
+ "version": 97,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5384,6 +5384,38 @@
      "outcome": "out",
      "level": 13,
      "ts": 1796525560376
+    },
+    {
+     "id": "emxb9xqxzdfh1je",
+     "type": "bust",
+     "playerId": "p_meli",
+     "byPlayerId": "p_edgar",
+     "playerCards": [
+      "Ac",
+      "Qd"
+     ],
+     "byCards": [
+      "As",
+      "Kc"
+     ],
+     "board": [
+      "6c",
+      "Jh",
+      "6s",
+      "4d",
+      "Th"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_meli",
+     "notes": "Triple all in, Meli short pagan KC y Edgar",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxb9zxzwanpukt.jpg",
+      "w": 1050,
+      "h": 1400
+     },
+     "outcome": "out",
+     "level": 13,
+     "ts": 1796527352045
     }
    ],
    "jackpots": [],
@@ -5632,7 +5664,7 @@
     "level": 13,
     "running": true,
     "remaining": 1500000,
-    "endsAt": 1796528852994
+    "endsAt": 1796528853489
    },
    "finalTableDrawn": true
   },
