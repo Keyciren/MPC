@@ -1,5 +1,5 @@
 {
- "version": 83,
+ "version": 84,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5042,7 +5042,8 @@
       "p_carlos",
       "p_serrano",
       "p_xelo",
-      "p_miguel"
+      "p_miguel",
+      "pmxarzvu5z0hnka"
      ]
     },
     {
@@ -5057,8 +5058,7 @@
       "p_julio",
       "p_guillermo",
       "p_meli",
-      "p_kc",
-      "pmxarzvu5z0hnka"
+      "p_kc"
      ]
     }
    ],
@@ -5238,6 +5238,38 @@
      "outcome": "out",
      "level": 11,
      "ts": 1796521948044
+    },
+    {
+     "id": "emxb72tls051ave",
+     "type": "bust",
+     "playerId": "p_andres",
+     "byPlayerId": "p_carlos",
+     "playerCards": [
+      "Qc",
+      "Qs"
+     ],
+     "byCards": [
+      "Ac",
+      "Kc"
+     ],
+     "board": [
+      "6h",
+      "8h",
+      "Kh",
+      "Jh",
+      "As"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_andres",
+     "notes": "Calico después de pensar un rato paga como chip líder de la mesa",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxb743rq6sn0uz.jpg",
+      "w": 1400,
+      "h": 1050
+     },
+     "outcome": "out",
+     "level": 11,
+     "ts": 1796522509624
     }
    ],
    "jackpots": [],
