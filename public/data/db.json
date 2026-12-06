@@ -1,5 +1,5 @@
 {
- "version": 103,
+ "version": 104,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5544,6 +5544,38 @@
      "outcome": "out",
      "level": 15,
      "ts": 1796529564073
+    },
+    {
+     "id": "emxbbde3dwncs9y",
+     "type": "bust",
+     "playerId": "p_kc",
+     "byPlayerId": "p_rene_lander",
+     "playerCards": [
+      "Ah",
+      "Jh"
+     ],
+     "byCards": [
+      "Ad",
+      "Ac"
+     ],
+     "board": [
+      "Ks",
+      "6c",
+      "9s",
+      "4s",
+      "Tc"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_kc",
+     "notes": "Nuevamente en guerra de ciegas Lander tiene aces",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxbbevn9iwpodw.jpg",
+      "w": 1050,
+      "h": 1400
+     },
+     "outcome": "out",
+     "level": 15,
+     "ts": 1796529727972
     }
    ],
    "jackpots": [],
