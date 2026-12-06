@@ -1,5 +1,5 @@
 {
- "version": 81,
+ "version": 82,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5042,7 +5042,8 @@
       "p_carlos",
       "p_serrano",
       "p_xelo",
-      "p_miguel"
+      "p_miguel",
+      "pmxarzvu5z0hnka"
      ]
     },
     {
@@ -5057,8 +5058,7 @@
       "p_julio",
       "p_guillermo",
       "p_meli",
-      "p_kc",
-      "pmxarzvu5z0hnka"
+      "p_kc"
      ]
     }
    ],
@@ -5238,6 +5238,38 @@
      "outcome": "out",
      "level": 11,
      "ts": 1796521948044
+    },
+    {
+     "id": "emxb6xax4vmh9nv",
+     "type": "bust",
+     "playerId": "p_andres",
+     "byPlayerId": "p_carlos",
+     "playerCards": [
+      "Qc",
+      "Qs"
+     ],
+     "byCards": [
+      "Ac",
+      "Kc"
+     ],
+     "board": [
+      "6h",
+      "8h",
+      "Kh",
+      "Jh",
+      "As"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_andres",
+     "notes": "Calico chip líder de la mesa piensa un poco pero paga ",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxb6ze04gqer86.jpg",
+      "w": 1400,
+      "h": 1050
+     },
+     "outcome": "out",
+     "level": 11,
+     "ts": 1796522291556
     }
    ],
    "jackpots": [],
@@ -5484,9 +5516,9 @@
    "initialTables": 2,
    "clock": {
     "level": 10,
-    "running": false,
-    "remaining": 646644,
-    "endsAt": null
+    "running": true,
+    "remaining": 1200000,
+    "endsAt": 1796522921286
    }
   },
   {
