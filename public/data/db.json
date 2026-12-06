@@ -1,5 +1,5 @@
 {
- "version": 104,
+ "version": 105,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5576,11 +5576,43 @@
      "outcome": "out",
      "level": 15,
      "ts": 1796529727972
+    },
+    {
+     "id": "emxbbhbanq4nw5z",
+     "type": "bust",
+     "playerId": "p_edgar",
+     "byPlayerId": "p_rene_lander",
+     "playerCards": [
+      "Jh",
+      "9d"
+     ],
+     "byCards": [
+      "2c",
+      "3d"
+     ],
+     "board": [
+      "5c",
+      "Ah",
+      "8s",
+      "2s",
+      "3s"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_edgar",
+     "notes": "Edgar con 2 ciegas va all in",
+     "image": {
+      "url": "data/uploads/2026-12-06-mxbbkc1czvzhjt.jpg",
+      "w": 1400,
+      "h": 1050
+     },
+     "outcome": "out",
+     "level": 15,
+     "ts": 1796529943632
     }
    ],
    "jackpots": [],
    "bonus": [],
-   "status": "running",
+   "status": "finished",
    "config": {
     "currency": "$",
     "fee": 1000,
@@ -5822,11 +5854,27 @@
    "initialTables": 2,
    "clock": {
     "level": 14,
-    "running": true,
+    "running": false,
     "remaining": 1500000,
     "endsAt": 1796530353905
    },
-   "finalTableDrawn": true
+   "finalTableDrawn": true,
+   "prizePercentsFinal": [
+    39,
+    27,
+    20,
+    14
+   ],
+   "finishedAt": 1796530005343,
+   "winnerImage": {
+    "url": "data/uploads/2026-12-06-mxbbkqh42xc280.jpg",
+    "w": 1050,
+    "h": 1400
+   },
+   "winnerCards": [
+    "2s",
+    "3s"
+   ]
   },
   {
    "id": "s6t12",
