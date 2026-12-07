@@ -209,7 +209,8 @@ export function clockState(t) {
   if (c.running && c.endsAt) remaining = Math.max(0, c.endsAt - Date.now());
   const next = cfg.levels.slice(c.level + 1).find((l) => !l.break);
   const nextIsBreak = !!(cfg.levels[c.level + 1] && cfg.levels[c.level + 1].break);
-  return { level: c.level, round: roundNumber(cfg.levels, c.level), lv, next, nextIsBreak, remaining, running: c.running };
+  const upcoming = cfg.levels[c.level + 1] || null; // nivel siguiente tal cual (puede ser un descanso)
+  return { level: c.level, round: roundNumber(cfg.levels, c.level), lv, next, nextIsBreak, upcoming, remaining, running: c.running };
 }
 
 export function fmtMs(ms) {

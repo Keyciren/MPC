@@ -62,6 +62,38 @@ export function play(kind) {
   }
 }
 
+// ---------- Voz: "Suben las blinds" con los nuevos valores (síntesis de voz del navegador, en español) ----------
+function spanishVoice() {
+  try {
+    const vs = window.speechSynthesis.getVoices();
+    return vs.find((v) => /^es[-_](CL|419|MX|US|AR)/i.test(v.lang)) || vs.find((v) => /^es/i.test(v.lang)) || null;
+  } catch {
+    return null;
+  }
+}
+if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => spanishVoice();
+export function speak(text, delayMs = 0) {
+  if (!soundOn() || typeof window === 'undefined' || !window.speechSynthesis) return;
+  setTimeout(() => {
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      const v = spanishVoice();
+      if (v) u.voice = v;
+      u.lang = v ? v.lang : 'es-CL';
+      u.rate = 0.95;
+      u.volume = 1;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }, delayMs);
+}
+// Texto del anuncio para el nivel que empieza (números sin puntos para que la voz los lea bien: "mil doscientos")
+export function levelAnnouncement(lv) {
+  if (!lv) return '';
+  if (lv.break) return `Comienza el descanso de ${lv.minutes} minutos.`;
+  return `Suben las blinds. Ciega chica ${lv.sb}, ciega grande ${lv.bb}${lv.ante ? `, ante ${lv.ante}` : ''}.`;
+}
+
 // Coordinación entre pestañas del mismo navegador: si hay una pantalla (TV) abierta, suena solo ella
 const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('mpc-sound') : null;
 let tvAliveAt = 0;
@@ -79,25 +111,29 @@ export function clockAlerts(tid, cs, { isTv = false } = {}) {
   const s = (state[tid] = state[tid] || { level: cs.level, sec: null, fired: {} });
   const sec = Math.ceil(cs.remaining / 1000);
   const quiet = !isTv && anotherTvOpen();
-  const fire = (key, kind) => {
+  const fire = (key, kind, say = null) => {
     if (s.fired[key]) return;
     s.fired[key] = true;
-    if (!quiet) play(kind);
+    if (quiet) return;
+    play(kind);
+    if (say) speak(say, 2500); // después de la alarma
   };
   if (cs.level !== s.level) {
     // cambió el nivel: si fue al terminar el tiempo y aún no sonó la alarma, sonarla
-    if (s.sec !== null && s.sec <= 3 && cs.level > s.level) fire(`end-${s.level}`, 'level');
+    // el nivel ya avanzó (reloj del administrador): anunciar el nivel que empieza ahora
+    if (s.sec !== null && s.sec <= 3 && cs.level > s.level) fire(`end-${s.level}`, 'level', levelAnnouncement(cs.lv));
     s.level = cs.level;
     s.fired = { ...s.fired, [`end-${cs.level - 1}`]: true };
   } else if (cs.running && s.sec !== null && !cs.lv.break) {
     if (s.sec > 60 && sec <= 60 && sec > 55) fire(`min-${cs.level}`, 'minute');
     [3, 2, 1].forEach((n) => s.sec > n - 1 && sec === n && fire(`c${n}-${cs.level}`, 'count'));
-    if (s.sec > 0 && sec <= 0) fire(`end-${cs.level}`, 'level');
+    // se acabó el tiempo (en pantallas que siguen el reloj publicado): anunciar el nivel siguiente
+    if (s.sec > 0 && sec <= 0) fire(`end-${cs.level}`, 'level', levelAnnouncement(cs.upcoming));
   } else if (cs.running && s.sec !== null && cs.lv.break) {
     // en el descanso: aviso al minuto y alarma al volver al juego
     if (s.sec > 60 && sec <= 60 && sec > 55) fire(`min-${cs.level}`, 'minute');
     [3, 2, 1].forEach((n) => s.sec > n - 1 && sec === n && fire(`c${n}-${cs.level}`, 'count'));
-    if (s.sec > 0 && sec <= 0) fire(`end-${cs.level}`, 'level');
+    if (s.sec > 0 && sec <= 0) fire(`end-${cs.level}`, 'level', levelAnnouncement(cs.upcoming) || 'Termina el descanso.');
   }
   s.sec = sec;
 }
