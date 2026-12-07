@@ -1,5 +1,5 @@
 {
- "version": 105,
+ "version": 106,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5874,7 +5874,29 @@
    "winnerCards": [
     "2s",
     "3s"
-   ]
+   ],
+   "summary": {
+    "overrides": {
+     "title": "¡Lander arrasa en Santiago, se lleva la penúltima fecha y pasa a liderar el ranking!",
+     "intro": "Fecha 11, la penúltima de la temporada, se jugó en Santiago en formato freezeout con 15 jugadores (1 invitada, Ariana). Llegábamos con el ranking al rojo vivo: Meli lideraba con 65 puntos, pero Lander la seguía a solo 2 (63) y más atrás Billy y Miguel, empatados con 58, todavía soñaban con el título. El bounty de la noche era KC, ganadora de la fecha anterior: quien la eliminara sumaba un punto extra. El lucky loser trabajó horas extra: Miguel, Joan, Xelo, Edgar, KC, Julio y Ariana tuvieron que volver a comprar antes de que empezaran las eliminaciones definitivas.",
+     "emxb5qy2739yv6g": "Abre la cuenta de eliminados Serrano (lugar 15), que no creyó en la fuerza de la mano de Calico y desde la ciega grande se jugó el torneo con 44 preflop. Calico lo estaba esperando con KK, el board 529 J 8 con cuatro tréboles le terminó de dar el color a Calico y Serrano se despide primero de la noche.",
+     "emxb6q64nlo8rrc": "Lugar 14 para Joan, sexto del ranking, que decidió jugarse el torneo en el flip: Miguel va all in preflop con A8 de picas y Joan paga con 55. El board 6K9 8 T le regala el par de ochos a Miguel y Joan se va sin sumar puntos, dejando escapar una oportunidad clave en la pelea por la parte alta.",
+     "emxb72tls051ave": "Lugar 13 para Andres, quinto del ranking, que va all in preflop con QQ. Calico, que a esa altura ya era el chip líder de la mesa, después de pensarlo un buen rato paga con AK de tréboles; la K en el flop (68K) y el A en el river le dan dos pares a Calico y Andres se va sin sumar puntos, despidiéndose de la lucha por el título.",
+     "emxb7tex85yfc6o": "Doceavo lugar para la invitada Ariana: Miguel sube, Ariana ya short va all in con J6 de picas y Miguel paga con KT. Una K en el flop (99K) y no hubo forma de remontar: Ariana se despide del torneo y Miguel empieza a juntar fichas.",
+     "emxb85ck1cmns42": "Onceavo lugar para Xelo, que va all in preflop con A4 de corazones y se encuentra con Calico y su AK de picas. Calico seguía haciendo la pega de chip líder y sumaba su tercera eliminación de la noche, con Xelo despidiéndose a las puertas de la mesa final.",
+     "emxb8qh3ba8c0li": "Décimo lugar para Billy, que llegaba tercero del ranking empatado con Miguel. All in preflop con A9, Lander paga con 77 y el board 6T8 4 9 tuvo de todo: en el river Billy celebró el 9 que le daba el par, pero el mismo 9 completaba la escala de René. Billy se va sin puntos y se le complica la pelea por el título.",
+     "emxb8w1kwkc8cc9": "Mesa final y la primera eliminada es Kari (lugar 9): ya muy short va all in con A9 de corazones y Guille aísla la mano con AJ. La J del flop (QJ6) le da el par a Guille y Kari se queda a un paso de los puntos.",
+     "emxb9xqxzdfh1je": "Octavo lugar para la líder del ranking, Meli, que llegaba con 65 puntos. Short en fichas va all in con AQ y se arma un triple all in: pagan KC y Edgar, este último con AK. El board 6J6 4 T no trajo la Q salvadora y el kicker de Edgar deja a Meli fuera, sumando apenas 2 puntos en una noche en que su perseguidor más cercano estaba en racha.",
+     "emxbaj8m4u63q3n": "Séptimo lugar para Julio, en otro triple all in, esta vez entre Lander, Edgar y Julio. Julio con A9 de diamantes, Lander con KK: el board 7QQ Q 8 le dio full house a Lander y Julio se despide sumando 3 puntos.",
+     "emxbaqu716oo31k": "Sexto lugar para Guille, que va all in desde el botón con JT y Lander, en la ciega grande, paga con KQ. La K del flop (8KT) le da la mano a Lander, que ya empezaba a mostrar que esta era su noche; Guille suma 4 puntos.",
+     "emxbb2zdd8p6s78": "Bubble del torneo y quinto lugar para Miguel, tercero del ranking: en la ciega completa el ríase de Lander y queda all in con A4 para hacer explotar la burbuja. Lander tenía 89 de tréboles y el board K68 K 9 le dio dos pares; Miguel se queda sin premio pero suma 5 puntos y sube al tercer lugar del ranking.",
+     "emxbb9mwok40vo1": "Ya en premios, cuarto lugar para Calico, el gran protagonista de la primera parte del torneo. En guerra de ciegas manda all in con KJ de picas a la subida de Lander, que tenía AA; el board Q78 Q A le dio full house a Lander y Calico se va con $30.000 y 7 valiosos puntos.",
+     "emxbbde3dwncs9y": "Tercer lugar para KC, la ganadora de la fecha anterior y bounty de la noche. Nuevamente en guerra de ciegas va all in con AJ de corazones y otra vez Lander tenía aces; el board K69 4 T no ayudó a KC, que se lleva $44.000 y 10 puntos que la meten en el sexto lugar del ranking. De pasada Lander se cobra el bounty y suma un punto extra.",
+     "emxbbhbanq4nw5z": "Heads up entre Lander y Edgar, que llegaba con muy pocas fichas. Con 2 ciegas, Edgar va all in con J9 y Lander paga con 32: el flop 5A8 no ayudaba a nadie, pero el turn trajo el 2 y el river el 3 para darle dos pares a Lander. Gran torneo de Edgar, que se lleva el segundo lugar, $59.000 y 13 puntos.",
+     "winner": "¡Torneo para Rene Lander! Eliminó a 7 de los 14 jugadores, incluida toda la mesa final desde el sexto lugar, se cobró el bounty y se lleva $87.000 y 19 puntos. ¡FELICITACIONES!",
+     "closing": "Con estos resultados Lander le quita el primer lugar a Meli y queda líder con 82 puntos, 15 por encima de Meli (67); Miguel sube al tercer lugar con 63, seguido de Billy (58), Andres (54) y KC (52). A falta de una sola fecha, el Grand Slam de enero, Lander depende de sí mismo para quedarse con la temporada y Meli necesita una gran noche para dar vuelta la historia."
+    }
+   }
   },
   {
    "id": "s6t12",

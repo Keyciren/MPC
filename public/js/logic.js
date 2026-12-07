@@ -1007,6 +1007,11 @@ export function playerName(db, id) {
   return p ? p.nickname || p.name : '¿?';
 }
 
+const RANK_WORDS = ['', 'líder del ranking', 'segundo del ranking', 'tercero del ranking', 'cuarto del ranking', 'quinto del ranking'];
+function capFirst(x) {
+  return x ? x[0].toUpperCase() + x.slice(1) : x;
+}
+
 export function bustParagraph(db, t, ev, ctx) {
   const name = playerName(db, ev.playerId);
   const killer = ev.byPlayerId ? playerName(db, ev.byPlayerId) : null;
@@ -1019,50 +1024,60 @@ export function bustParagraph(db, t, ev, ctx) {
   const board = boardText(ev.board);
   const boardAtAllIn = boardText(visible ? (ev.board || []).slice(0, visible) : []);
   const seed = ev.id;
-  const goodbye = pick(
-    ['se despide del torneo', 'queda fuera del torneo', 'dice adiós a la fecha', 'deja la mesa', 'se va para la casa'],
-    seed
-  );
+  const goodbye = pick(['se despide del torneo', 'queda fuera del torneo', 'dice adiós a la fecha', 'deja la mesa', 'se va para la casa'], seed);
+  // Contexto de ranking: en qué lugar venía y si suma puntos
+  const rb = (ctx.rankBefore || {})[ev.playerId];
+  const who = ctx.guest
+    ? `${name} (invitado)`
+    : rb && rb.pos <= 5 && rb.total > 0
+      ? `${name}, ${RANK_WORDS[rb.pos]}${rb.pos === 1 ? ` con ${rb.total} puntos` : ''},`
+      : name;
+  const krb = ev.byPlayerId ? (ctx.rankBefore || {})[ev.byPlayerId] : null;
+  const killerTxt = killer ? (krb && krb.pos === 1 && !(rb && rb.pos === 1) ? `${killer}, el líder del ranking,` : killer) : null;
 
   let opener;
-  if (pos === 2) {
-    opener = `Heads up entre ${killer || 'el campeón'} y ${name}`;
-  } else if (ctx.isFirst) {
-    opener = `${pick(['El primero en decir adiós fue', 'Abre la cuenta de eliminados', 'El primer eliminado de la noche fue'], seed)} ${name} (lugar ${pos})`;
-  } else if (ctx.finalTableFirst) {
-    opener = `Mesa final y el primer eliminado es ${name} (lugar ${pos})`;
-  } else if (ctx.bubble) {
-    opener = `${placeLabel(pos)} y bubble del torneo para ${name}`;
-  } else {
-    opener = `${placeLabel(pos)} para ${name}`;
-  }
+  if (pos === 2) opener = `Heads up entre ${killer || 'el campeón'} y ${name}`;
+  else if (ctx.isFirst) opener = `${pick(['El primero en decir adiós fue', 'Abre la cuenta de eliminados', 'El primer eliminado de la noche fue'], seed)} ${who} (lugar ${pos})`;
+  else if (ctx.finalTableFirst) opener = `Mesa final y el primer eliminado es ${who} (lugar ${pos})`;
+  else if (ctx.bubble) opener = `${placeLabel(pos)} y bubble del torneo para ${who}`;
+  else opener = `${placeLabel(pos)} para ${who}`;
   if (ctx.bubble && (ctx.isFirst || ctx.finalTableFirst)) opener += ', justo en la burbuja';
+  opener = opener.replace(/,\s*\(/, ' (').replace(/,$/, '');
 
+  // La acción de la mano, como oración con sujeto
   const allInIsKiller = ev.allInPlayerId && ev.allInPlayerId === ev.byPlayerId;
-  let body = '';
+  let action;
   if (pos === 2) {
-    body = `, luego de algunas manos terminan all in ${streetTxt}`.trimEnd();
-    if (hand || khand) body += `, ${name}${hand ? ' con ' + hand : ''} y ${killer || 'su rival'}${khand ? ' con ' + khand : ''}`;
-    if (board) body += `, el board terminó ${board}`;
-    body += ` y finalmente ${killer || 'su rival'} se queda con la mano.`;
+    action = `luego de algunas manos terminan all in ${streetTxt}`.trimEnd();
+    if (hand || khand) action += `, ${name}${hand ? ' con ' + hand : ''} y ${killer || 'su rival'}${khand ? ' con ' + khand : ''}`;
+    if (board) action += `, el board terminó ${board}`;
+    action += ` y finalmente ${killer || 'su rival'} se queda con la mano`;
   } else if (allInIsKiller) {
-    body = `, ${killer} va all in ${streetTxt}${khand ? ' con ' + khand : ''}${boardAtAllIn ? ' con la mesa ' + boardAtAllIn : ''}`;
-    body += ` y ${name} paga${hand ? ' con ' + hand : ''}`;
-    body += `, ${pick(['no hubo milagro', 'la suerte no acompañó', 'las cartas no ayudaron'], seed + 'x')} y ${name} ${goodbye}.`;
+    action = `${killerTxt} va all in ${streetTxt}${khand ? ' con ' + khand : ''}${boardAtAllIn ? ' con la mesa ' + boardAtAllIn : ''} y ${name} paga${hand ? ' con ' + hand : ''}`;
+    if (board && board !== boardAtAllIn) action += `, la mesa terminó ${board}`;
+    action += `, ${pick(['no hubo milagro', 'la suerte no acompañó', 'las cartas no ayudaron'], seed + 'x')} y ${name} ${goodbye}`;
   } else {
-    body = ` que va all in ${streetTxt}${hand ? ' con ' + hand : ''}`.replace('all in  ', 'all in ');
-    if (boardAtAllIn) body += ` cuando el board era ${boardAtAllIn}`;
-    if (killer) body += `, ${killer} ${pick(['paga', 'lo estaba esperando y paga', 'no lo duda y paga'], seed)}${khand ? ' con ' + khand : ''}`;
-    if (board && board !== boardAtAllIn) body += `, la mesa terminó ${board}`;
-    body += ` y ${name} ${goodbye}.`;
+    action = `${name} va all in ${streetTxt}${hand ? ' con ' + hand : ''}`;
+    if (boardAtAllIn) action += ` cuando el board era ${boardAtAllIn}`;
+    if (killer) action += `, ${killerTxt} ${pick(['paga', 'lo estaba esperando y paga', 'no lo duda y paga'], seed)}${khand ? ' con ' + khand : ''}`;
+    if (board && board !== boardAtAllIn) action += `, la mesa terminó ${board}`;
+    action += ` y ${name} ${goodbye}`;
   }
-  let txt = opener + body;
+  // Puntos para el ranking
+  if (pos !== 2 && !ctx.guest && ctx.points != null) {
+    if (ctx.points > 0) action += `, sumando ${ctx.points} ${ctx.points === 1 ? 'punto' : 'puntos'} para el ranking`;
+    else if (rb && rb.pos <= 5) action += ' sin sumar puntos';
+  }
   if (t.bountyPlayerId === ev.playerId && ev.outcome === 'out' && killer) {
     const pts = bountyPoints(t);
-    txt = txt.replace(/\.$/, '') + `, de pasada ${killer} se cobra el bounty y suma ${pts === 1 ? 'un punto extra' : pts + ' puntos extra'} para el ranking.`;
+    action += `; de pasada ${killer} se cobra el bounty y suma ${pts === 1 ? 'un punto extra' : pts + ' puntos extra'}`;
   }
-  if (ev.notes) txt += ' ' + ev.notes.trim();
-  return txt.replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ');
+  // La observación del administrador se integra en el relato (como contexto de la mano), no al final
+  const note = (ev.notes || '').trim().replace(/[.\s]+$/, '');
+  let txt;
+  if (note) txt = `${opener}. ${capFirst(note)}: ${action.replace(/^./, (c) => (pos === 2 ? c.toUpperCase() : c))}.`;
+  else txt = pos === 2 ? `${opener}, ${action}.` : `${opener}: ${action}.`;
+  return txt.replace(/\s+,/g, ',').replace(/,,/g, ',').replace(/\s{2,}/g, ' ');
 }
 
 export function buildSummary(db, t) {
@@ -1079,6 +1094,18 @@ export function buildSummary(db, t) {
   const winnerName = winner ? playerName(db, winner.playerId) : null;
   const ov = (t.summary && t.summary.overrides) || {};
   const paid = prizePercentsOf(t, cfg).filter((p) => Number(p) > 0).length;
+  // Ranking antes de esta fecha (para dar contexto) y puntos que suma cada uno hoy
+  const official = season && !t.friendly;
+  const rankBefore = {};
+  let rowsBefore = [];
+  if (official) {
+    const dbBefore = { ...db, tournaments: db.tournaments.map((x) => (x.id === t.id ? { ...x, status: 'planned' } : x)) };
+    rowsBefore = ranking(dbBefore, season.id).rows;
+    rowsBefore.forEach((r) => (rankBefore[r.player.id] = { pos: r.position, total: r.total }));
+  }
+  const pointsToday = Object.fromEntries((t.status === 'finished' || outEvents(t).length ? results(t, db.settings) : []).map((r) => [r.playerId, r.points]));
+  const isGuestId = (id) => ((db.players || []).find((p) => p.id === id) || {}).type === 'invitado';
+  const left = official ? seasonTournaments(db, season.id).filter((x) => x.number >= t.number).length : 0;
   const multiTable = (t.initialTables || (t.tables || []).length) > 1;
   const blocks = [];
 
@@ -1086,7 +1113,18 @@ export function buildSummary(db, t) {
   const fmt = t.modality === 'rebuy' ? 'formato rebuy' : 'formato freezeout';
   const intro =
     ov.intro ||
-    `${t.label || 'Fecha ' + t.number}${t.type === 'gs' ? ' (Grand Slam)' : ''}, ${n} jugadores${guests ? ` (${guests} invitado${guests > 1 ? 's' : ''})` : ''}, ${fmt}${t.venue ? ' en ' + t.venue : ''}.`;
+    [
+      `${t.label || 'Fecha ' + t.number}${t.type === 'gs' ? ' (Grand Slam)' : ''}${t.friendly ? ' (amistosa)' : ''}, ${n} jugadores${guests ? ` (${guests} invitado${guests > 1 ? 's' : ''})` : ''}, ${fmt}${t.venue ? ' en ' + t.venue : ''}.`,
+      rowsBefore.length && rowsBefore[0].total > 0
+        ? `${left > 1 ? `A falta de ${left} fechas para el final de la temporada` : left === 1 ? 'En la última fecha de la temporada' : 'Esta fecha'}, ${rowsBefore[0].player.nickname || rowsBefore[0].player.name} llegaba como líder del ranking con ${rowsBefore[0].total} puntos${rowsBefore[1] ? `, seguido de ${rowsBefore[1].player.nickname || rowsBefore[1].player.name} (${rowsBefore[1].total})` : ''}${rowsBefore[2] ? ` y ${rowsBefore[2].player.nickname || rowsBefore[2].player.name} (${rowsBefore[2].total})` : ''}.`
+        : '',
+      t.modality === 'freezeout' && (t.entries || []).some((e) => e.luckyLoser)
+        ? `Hubo ${(t.entries || []).filter((e) => e.luckyLoser).length} lucky loser (${(t.entries || []).filter((e) => e.luckyLoser).map((e) => playerName(db, e.playerId)).join(', ')}) antes de que empezaran las eliminaciones definitivas.`
+        : '',
+      t.bountyPlayerId && !t.friendly ? `El bounty de la noche era ${playerName(db, t.bountyPlayerId)}: quien lo eliminara sumaba un punto extra.` : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
   blocks.push({ kind: 'title', text: title });
   blocks.push({ kind: 'intro', text: intro, key: 'intro' });
 
@@ -1115,7 +1153,7 @@ export function buildSummary(db, t) {
     const aliveBefore = n - i;
     const finalTableFirst = multiTable && !finalTableMarked && aliveBefore <= (cfg.perTable || 9) && i > 0;
     if (finalTableFirst) finalTableMarked = true;
-    const ctx = { position, isFirst: i === 0, finalTableFirst, bubble: paid > 0 && position === paid + 1 };
+    const ctx = { position, isFirst: i === 0, finalTableFirst, bubble: paid > 0 && position === paid + 1, rankBefore, points: official ? pointsToday[ev.playerId] ?? null : null, guest: isGuestId(ev.playerId) };
     blocks.push({ kind: 'bust', key: ev.id, text: ov[ev.id] || bustParagraph(db, t, ev, ctx), image: ev.image || null, position, event: ev });
   });
 
@@ -1131,16 +1169,19 @@ export function buildSummary(db, t) {
   }
 
   if (t.status === 'finished' && season) {
-    const rk = ranking(db, season.id).rows.slice(0, 3).filter((r) => r.total > 0);
+    const rk = official ? ranking(db, season.id).rows.filter((r) => r.total > 0) : [];
     if (rk.length) {
-      const parts = rk.map((r) => `${r.player.nickname || r.player.name} (${r.total} pts)`);
-      blocks.push({
-        kind: 'closing',
-        key: 'closing',
-        text:
-          ov.closing ||
-          `Con estos resultados el ranking queda liderado por ${parts[0]}${parts[1] ? ', seguido de ' + parts[1] : ''}${parts[2] ? ' y ' + parts[2] : ''}.`,
-      });
+      const nm = (r) => r.player.nickname || r.player.name;
+      const parts = rk.slice(0, 3).map((r) => `${nm(r)} (${r.total} pts)`);
+      const leaderBefore = rowsBefore[0];
+      const changes = [];
+      if (leaderBefore && leaderBefore.player.id !== rk[0].player.id) changes.push(`${nm(rk[0])} le quita el primer lugar a ${nm(leaderBefore)}`);
+      const gap = rk[1] ? rk[0].total - rk[1].total : 0;
+      const remaining = seasonTournaments(db, season.id).filter((x) => x.status !== 'finished').length;
+      let txt = `Con estos resultados ${changes.length ? changes.join(' y ') + ', y ' : ''}el ranking queda liderado por ${parts[0]}${parts[1] ? ', seguido de ' + parts[1] : ''}${parts[2] ? ' y ' + parts[2] : ''}.`;
+      if (remaining && rk[1]) txt += ` ${remaining === 1 ? 'Queda una sola fecha' : `Quedan ${remaining} fechas`} y la diferencia entre el primero y el segundo es de ${gap} ${gap === 1 ? 'punto' : 'puntos'}.`;
+      else if (!remaining) txt += ` ¡${nm(rk[0])} se corona campeón de la ${season.name}!`;
+      blocks.push({ kind: 'closing', key: 'closing', text: ov.closing || txt });
     }
   }
   return blocks;
