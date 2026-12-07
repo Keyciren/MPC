@@ -48,7 +48,7 @@ export async function downloadWord(t) {
       if (data) {
         const w = b.image.w || 800;
         const h = b.image.h || 600;
-        const sc = Math.min(380 / w, 420 / h, 1);
+        const sc = b.kind === 'photo' ? Math.min(600 / w, 760 / h, 1) : Math.min(380 / w, 420 / h, 1);
         const png = (b.image.url || '').endsWith('.png');
         children.push(
           new Paragraph({

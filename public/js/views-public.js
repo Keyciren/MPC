@@ -251,7 +251,7 @@ function liveTournament(t) {
         <div><b>${tot.alive}/${tot.n}</b><span>jugadores</span></div>
         <div><b>${money(tot.pool, cfg.currency)}</b><span>pozo</span></div>
         <div><b>${tot.avgStack.toLocaleString('es-CL')}</b><span>stack promedio</span></div>
-        ${t.modality === 'rebuy' ? `<div><b>${tot.rebuys}</b><span>recompras</span></div><div><b>${tot.addons}</b><span>add on</span></div>` : `<div><b>${tot.lucky}</b><span>lucky loser</span></div>`}
+        ${t.modality === 'rebuy' ? `<div><b>${tot.rebuys}</b><span>recompras</span></div><div><b>${tot.addons}</b><span>add on</span></div>` : `<div><b>${tot.lucky}</b><span>re-entry</span></div>`}
       </div>
 
     </div>
@@ -297,7 +297,7 @@ export function resultsTable(t) {
       }</div>`
     : '';
   return `${bountyInfo}<div class="table-wrap"><table class="tbl">
-    <thead><tr><th>#</th><th>Jugador</th><th>Puntos</th><th>Premio</th><th>Elim.</th>${t.modality === 'rebuy' ? '<th>Rec.</th><th>Add on</th>' : '<th>Lucky</th>'}</tr></thead>
+    <thead><tr><th>#</th><th>Jugador</th><th>Puntos</th><th>Premio</th><th>Elim.</th>${t.modality === 'rebuy' ? '<th>Rec.</th><th>Add on</th>' : '<th>Re-entry</th>'}</tr></thead>
     <tbody>${res
       .map((r) => {
         const p = playerById(r.playerId);
@@ -323,6 +323,7 @@ function finishedTournament(t) {
         ev && (ev.playerCards?.length || ev.byCards?.length || ev.board?.length)
           ? `<div class="hand-line">${esc(pname(ev.playerId))} ${cardsHtml(ev.playerCards, true)} ${ev.byPlayerId ? `vs ${esc(pname(ev.byPlayerId))} ${cardsHtml(ev.byCards, true)}` : ''} ${ev.board && ev.board.length ? `· Mesa ${cardsHtml(ev.board, true)}` : ''}${ev.street ? ` · all in ${esc(STREETS.find((s) => s.id === ev.street)?.label || '')}` : ''}</div>`
           : '';
+      if (b.kind === 'photo') return `<figure class="sum-photo">${imgHtml(b.image)}${b.text ? `<figcaption>${esc(b.text)}</figcaption>` : ''}</figure>`;
       const place = b.kind === 'bust' ? b.position : b.kind === 'winner' ? 1 : null;
       return `<div class="${cls}">${place ? `<span class="place-badge ${place === 1 ? 'first' : ''}">${place}°</span>` : ''}<p>${esc(b.text)}</p>${cardsLine}${imgHtml(b.image)}</div>`;
     })
@@ -339,7 +340,7 @@ function finishedTournament(t) {
     <div class="stats-row">
       <div><b>${tot.n}</b><span>jugadores</span></div>
       <div><b>${money(tot.pool, cfg.currency)}</b><span>pozo</span></div>
-      ${t.modality === 'rebuy' ? `<div><b>${tot.rebuys}</b><span>recompras</span></div><div><b>${tot.addons}</b><span>add on</span></div>` : `<div><b>${tot.lucky}</b><span>lucky loser</span></div>`}
+      ${t.modality === 'rebuy' ? `<div><b>${tot.rebuys}</b><span>recompras</span></div><div><b>${tot.addons}</b><span>add on</span></div>` : `<div><b>${tot.lucky}</b><span>re-entry</span></div>`}
       <div><b>${tot.chips.toLocaleString('es-CL')}</b><span>fichas en juego</span></div>
     </div>
     <h4>Hitman de la noche</h4>
@@ -432,7 +433,7 @@ export function tvView() {
         ${cs.lv.break ? '<div class="tv-blinds">Descanso</div>' : `<div class="tv-blinds">${n(cs.lv.sb)} / ${n(cs.lv.bb)}</div>${cs.lv.ante ? `<div class="tv-ante">Ante ${n(cs.lv.ante)}</div>` : ''}`}
         <div class="tv-next">${cs.nextIsBreak ? `Luego: descanso de ${cfg.levels[cs.level + 1].minutes} min` : cs.next ? `Próximo nivel: ${n(cs.next.sb)} / ${n(cs.next.bb)}${cs.next.ante ? ` · ante ${n(cs.next.ante)}` : ''}` : 'Último nivel'}</div>
         ${t.modality === 'rebuy' ? `<div class="tv-flag ${rebuyOpen ? 'open' : 'closed'}">${rebuyOpen ? `Recompra abierta hasta el nivel ${cfg.rebuyUntilLevel}` : 'Recompra cerrada'}</div>` : ''}
-        ${t.modality === 'freezeout' && cfg.luckyLoserAllowed ? `<div class="tv-flag ${llOpen ? 'open' : 'closed'}">${llOpen ? `Lucky loser hasta el nivel ${cfg.luckyLoserUntilLevel}` : 'Lucky loser cerrado'}</div>` : ''}
+        ${t.modality === 'freezeout' && cfg.luckyLoserAllowed ? `<div class="tv-flag ${llOpen ? 'open' : 'closed'}">${llOpen ? `Re-entry hasta el nivel ${cfg.luckyLoserUntilLevel}` : 'Re-entry cerrado'}</div>` : ''}
         ${cs.running ? '' : '<div class="tv-paused">⏸ Reloj en pausa</div>'}
       </section>
       <aside class="tv-side">
@@ -594,7 +595,7 @@ export async function fillSummary(box, t) {
 }
 function appSummaryHtml(t) {
   return `<div class="summary">${buildSummary(S.db, t)
-    .map((b) => (b.kind === 'title' ? `<h2 class="sum-title">${esc(b.text)}</h2>` : `<div class="sum-p">${b.kind === 'bust' || b.kind === 'winner' ? `<span class="place-badge ${b.kind === 'winner' ? 'first' : ''}">${b.kind === 'winner' ? 1 : b.position}°</span>` : ''}<p>${esc(b.text)}</p>${imgHtml(b.image)}</div>`))
+    .map((b) => (b.kind === 'title' ? `<h2 class="sum-title">${esc(b.text)}</h2>` : b.kind === 'photo' ? `<figure class="sum-photo">${imgHtml(b.image)}${b.text ? `<figcaption>${esc(b.text)}</figcaption>` : ''}</figure>` : `<div class="sum-p">${b.kind === 'bust' || b.kind === 'winner' ? `<span class="place-badge ${b.kind === 'winner' ? 'first' : ''}">${b.kind === 'winner' ? 1 : b.position}°</span>` : ''}<p>${esc(b.text)}</p>${imgHtml(b.image)}</div>`))
     .join('')}</div>`;
 }
 
@@ -648,7 +649,7 @@ function moneySection(season) {
         )
         .join('')}</tbody>
       <tfoot><tr><th>Total</th><th></th><th>${money(tot.e)}</th><th>${money(tot.f)}</th><th>${money(tot.p)}</th><th>${money(tot.j)}</th><th></th></tr></tfoot></table></div>
-      <p class="small muted">Neto = premios + jackpot − entradas (buy-in, recompras, add on, lucky loser) − fee. No incluye la comida. ${sm.fechas} fecha${sm.fechas === 1 ? '' : 's'} con datos de dinero.</p>`
+      <p class="small muted">Neto = premios + jackpot − entradas (buy-in, recompras, add on, re-entry) − fee. No incluye la comida. ${sm.fechas} fecha${sm.fechas === 1 ? '' : 's'} con datos de dinero.</p>`
         : '<p class="muted">Aún no hay datos de dinero para esta temporada.</p>'
     }</div>
     ${

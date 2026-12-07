@@ -24,6 +24,7 @@ import { CONFIG } from './config.js';
 import { clockAlerts } from './sound.js';
 import { downloadWord } from './word.js';
 import { visionKey, setVisionKey, recognizeCards } from './vision.js';
+import { rankingPhoto, cobrosPhoto } from './snap.js';
 import {
   uid,
   defaultSeasonConfig,
@@ -182,7 +183,7 @@ function formatSummary(t) {
     parts.push(`Recompra ${money(c.rebuyCost, cur)} · ${c.rebuyChips.toLocaleString('es-CL')} fichas hasta el nivel ${c.rebuyUntilLevel}`);
     parts.push(`Add on ${money(c.addonCost, cur)} · ${c.addonChips.toLocaleString('es-CL')} fichas`);
   } else if (c.luckyLoserAllowed) {
-    parts.push(`Lucky loser ${money(c.luckyLoserCost, cur)}${c.luckyLoserUntilLevel ? ` hasta el nivel ${c.luckyLoserUntilLevel}` : ''}`);
+    parts.push(`Re-entry ${money(c.luckyLoserCost, cur)}${c.luckyLoserUntilLevel ? ` hasta el nivel ${c.luckyLoserUntilLevel}` : ''}`);
   }
   parts.push(`${rounds} niveles${breaks ? ` + ${breaks} descanso${breaks > 1 ? 's' : ''}` : ''}, parte en ${c.levels[0].sb}/${c.levels[0].bb} (${c.levels[0].minutes} min)`);
   return `<div class="format-box"><b>Formato cargado: ${formatOf(t).label}</b><ul>${parts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
@@ -343,8 +344,8 @@ export function seasonAdminView(q) {
       <div class="form-grid">
         ${field('Buy-in', 'config.freezeout.buyIn', c.freezeout.buyIn)}
         ${field('Fichas iniciales', 'config.freezeout.startChips', c.freezeout.startChips)}
-        ${field('Valor lucky loser', 'config.luckyLoserCost', c.luckyLoserCost)}
-        ${field('Lucky loser hasta el nivel', 'config.freezeout.luckyLoserUntilLevel', c.freezeout.luckyLoserUntilLevel, { hint: '0 = sin límite' })}
+        ${field('Valor re-entry', 'config.luckyLoserCost', c.luckyLoserCost)}
+        ${field('Re-entry hasta el nivel', 'config.freezeout.luckyLoserUntilLevel', c.freezeout.luckyLoserUntilLevel, { hint: '0 = sin límite' })}
       </div>
       <h4>Rebuy</h4>
       <div class="form-grid">
@@ -700,7 +701,7 @@ function setupTab(t, season) {
         ${
           t.modality === 'rebuy'
             ? `${field('Valor recompra', 'config.rebuyCost', c.rebuyCost)}${field('Fichas por recompra', 'config.rebuyChips', c.rebuyChips)}${field('Valor add on', 'config.addonCost', c.addonCost)}${field('Fichas add on', 'config.addonChips', c.addonChips)}${field('Recompra hasta el nivel', 'config.rebuyUntilLevel', c.rebuyUntilLevel)}${field('Máx. recompras por jugador', 'config.rebuyMaxPerPlayer', c.rebuyMaxPerPlayer, { hint: '0 = sin límite' })}${field('Máx. recompras en total', 'config.rebuyMaxTotal', c.rebuyMaxTotal, { hint: '0 = sin límite' })}`
-            : `${field('Permitir lucky loser', 'config.luckyLoserAllowed', c.luckyLoserAllowed, { input: 'checkbox' })}${field('Valor lucky loser', 'config.luckyLoserCost', c.luckyLoserCost)}${field('Lucky loser hasta el nivel', 'config.luckyLoserUntilLevel', c.luckyLoserUntilLevel, { hint: '0 = sin límite' })}`
+            : `${field('Permitir re-entry', 'config.luckyLoserAllowed', c.luckyLoserAllowed, { input: 'checkbox' })}${field('Valor re-entry', 'config.luckyLoserCost', c.luckyLoserCost)}${field('Re-entry hasta el nivel', 'config.luckyLoserUntilLevel', c.luckyLoserUntilLevel, { hint: '0 = sin límite' })}`
         }
         ${field('% premios (solo esta fecha)', 'prizePercentsOverride', t.prizePercentsOverride || [], { type: 'list', input: 'text', hint: 'Vacío = según la tabla de premios' })}
         ${field('Redondear premios a', 'config.roundTo', c.roundTo)}
@@ -951,7 +952,7 @@ function liveTab(t) {
         <div><b>${tot.alive}/${tot.n}</b><span>jugadores</span></div>
         <div><b>${money(tot.pool, c.currency)}</b><span>pozo</span></div>
         <div><b>${tot.avgStack.toLocaleString('es-CL')}</b><span>stack prom.</span></div>
-        ${t.modality === 'rebuy' ? `<div><b>${tot.rebuys}</b><span>recompras</span></div><div><b>${tot.addons}</b><span>add on</span></div>` : `<div><b>${tot.lucky}</b><span>lucky loser</span></div>`}
+        ${t.modality === 'rebuy' ? `<div><b>${tot.rebuys}</b><span>recompras</span></div><div><b>${tot.addons}</b><span>add on</span></div>` : `<div><b>${tot.lucky}</b><span>re-entry</span></div>`}
       </div>
 
       ${
@@ -1003,7 +1004,7 @@ function liveTab(t) {
       ? `<ol class="busts log">${evs
           .map((e) => {
             const pos = e.outcome === 'out' ? n - outIdx++ : null;
-            const label = e.outcome === 'out' ? `<b>${pos}°</b>` : e.outcome === 'rebuy' ? '<span class="pill">Recompra</span>' : '<span class="pill ll">Lucky loser</span>';
+            const label = e.outcome === 'out' ? `<b>${pos}°</b>` : e.outcome === 'rebuy' ? '<span class="pill">Recompra</span>' : '<span class="pill ll">Re-entry</span>';
             return `<li>${label} ${esc(pname(e.playerId))} ${e.byPlayerId ? `<span class="muted">por</span> ${esc(pname(e.byPlayerId))}` : ''} ${e.playerCards && e.playerCards.length ? cardsHtml(e.playerCards, true) : ''} ${e.byCards && e.byCards.length ? 'vs ' + cardsHtml(e.byCards, true) : ''} ${e.board && e.board.length ? '· ' + cardsHtml(e.board, true) : ''} ${e.image ? '📷' : ''}
             <button class="btn xs ghost" data-editev="${e.id}">Editar</button>${running ? `<button class="btn xs ghost danger" data-delev="${e.id}">Deshacer</button>` : ''}</li>`;
           })
@@ -1155,7 +1156,7 @@ async function bustDialog(tid, playerId, editId = null) {
     ? ''
     : `<div class="fld"><span>¿Qué pasa con ${esc(pname(ev.playerId))}?</span><div class="seg">
       ${t.modality === 'rebuy' ? `<label><input type="radio" name="outcome" value="rebuy" ${ev.outcome === 'rebuy' ? 'checked' : ''}> Recompra (sigue jugando)${rebuyOpen ? '' : ' <small class="muted">— periodo cerrado</small>'}</label>` : ''}
-      ${canLL ? `<label><input type="radio" name="outcome" value="luckyloser"> Entra como lucky loser (${money(c.luckyLoserCost, c.currency)})${llOpen ? '' : ` <small class="muted">— solo se permite hasta el nivel ${c.luckyLoserUntilLevel}</small>`}</label>` : ''}
+      ${canLL ? `<label><input type="radio" name="outcome" value="luckyloser"> Entra como re-entry (${money(c.luckyLoserCost, c.currency)})${llOpen ? '' : ` <small class="muted">— solo se permite hasta el nivel ${c.luckyLoserUntilLevel}</small>`}</label>` : ''}
       <label><input type="radio" name="outcome" value="out" ${ev.outcome === 'out' ? 'checked' : ''}> Eliminado definitivo (lugar ${st.filter((e) => !e.eliminated).length})</label>
     </div></div>`;
 
@@ -1282,7 +1283,7 @@ async function bustDialog(tid, playerId, editId = null) {
             const o = m.querySelector('[name=outcome]:checked');
             ev.outcome = o ? o.value : 'out';
             if (ev.outcome === 'rebuy' && !(await rebuyAllowed(t, ev.playerId, rebuyOpen))) return;
-            if (ev.outcome === 'luckyloser' && !llOpen && !(await confirmDlg(`El lucky loser se permite solo hasta el nivel ${c.luckyLoserUntilLevel}. ¿Registrarlo igual?`, 'Registrar igual'))) return;
+            if (ev.outcome === 'luckyloser' && !llOpen && !(await confirmDlg(`El re-entry se permite solo hasta el nivel ${c.luckyLoserUntilLevel}. ¿Registrarlo igual?`, 'Registrar igual'))) return;
             ev.level = clockState(t).round;
             ev.ts = Date.now();
           }
@@ -1490,8 +1491,11 @@ function resultsTab(t) {
 
 // --- Editor del resumen lúdico
 function summaryTab(t) {
-  const blocks = buildSummary(S.db, t);
+  const blocks = buildSummary(S.db, t).filter((b) => b.kind !== 'photo');
   const ov = (t.summary && t.summary.overrides) || {};
+  const photos = t.summaryImages || [];
+  const has = (k) => photos.some((p) => p.kind === k);
+  const official = !t.friendly && S.db.seasons.some((s) => s.id === t.seasonId);
   return {
     html: `<div class="panel"><div class="row between wrap"><h3>Resumen lúdico</h3><div class="row"><button class="btn sm" data-word>⬇ Descargar Word</button><a class="btn sm ghost" href="#/torneo/${t.id}">Ver como jugador</a></div></div>
     <p class="muted small">El texto se genera automáticamente con las eliminaciones registradas. Puedes editar cada párrafo; usa "Texto automático" para volver a la versión generada.</p></div>
@@ -1505,8 +1509,52 @@ function summaryTab(t) {
         ${b.kind === 'winner' ? `<div class="row">${imgHtml(b.image, 'thumb')}<button class="btn xs ghost" data-winimg>📷 ${b.image ? 'Cambiar' : 'Subir'} foto</button></div>` : ''}
         </div>`;
       })
-      .join('')}`,
+      .join('')}
+    <div class="panel"><h3>📸 Fotos al final del resumen</h3>
+      <p class="small muted">Se agregan al final del resumen (en la web y en el Word). La foto del ranking muestra cómo quedó la tabla después de esta fecha; la de cobros, lo que pagó y recibió cada jugador.</p>
+      <div class="row wrap">
+        ${official ? `<button class="btn sm" data-snap="ranking">📊 ${has('ranking') ? 'Actualizar' : 'Generar'} foto del ranking</button>` : ''}
+        <button class="btn sm" data-snap="cobros">💰 ${has('cobros') ? 'Actualizar' : 'Generar'} foto de cobros</button>
+        <button class="btn sm ghost" data-snapup>📷 Subir otra foto</button>
+      </div>
+      ${photos
+        .map(
+          (p, i) => `<div class="sum-photo-edit">${imgHtml(p, 'thumb')}<label class="fld"><span>Texto bajo la foto</span><input data-capt="${i}" value="${esc(p.caption || '')}"></label>
+          <div class="row"><button class="btn xs ghost" data-pup="${i}" ${i === 0 ? 'disabled' : ''}>↑</button><button class="btn xs ghost" data-pdown="${i}" ${i === photos.length - 1 ? 'disabled' : ''}>↓</button><button class="btn xs ghost danger" data-pdel="${i}">Quitar</button></div></div>`
+        )
+        .join('')}
+    </div>`,
     bind(root) {
+      const setPhoto = (kind, img, caption) =>
+        upT(t.id, (x) => {
+          x.summaryImages = x.summaryImages || [];
+          const i = kind === 'otra' ? -1 : x.summaryImages.findIndex((p) => p.kind === kind);
+          const item = { ...img, kind, caption: i >= 0 ? x.summaryImages[i].caption : caption };
+          if (i >= 0) x.summaryImages[i] = item;
+          else x.summaryImages.push(item);
+        }, false);
+      on(root, '[data-snap]', 'click', async (b) => {
+        const k = b.dataset.snap;
+        b.disabled = true;
+        try {
+          const nt = S.db.tournaments.find((x) => x.id === t.id);
+          const img = k === 'ranking' ? await rankingPhoto(nt) : await cobrosPhoto(nt, keyName);
+          await setPhoto(k, img, k === 'ranking' ? `Así quedó el ranking después de la ${nt.label}.` : `Cobros de la ${nt.label}.`);
+          toast(k === 'ranking' ? 'Foto del ranking agregada al resumen' : 'Foto de cobros agregada al resumen');
+        } catch (e) {
+          b.disabled = false;
+          toast('No se pudo generar la foto: ' + e.message, 'error');
+        }
+      });
+      root.querySelector('[data-snapup]').onclick = async () => {
+        const img = await pickImage();
+        if (img) setPhoto('otra', img, '');
+      };
+      on(root, '[data-capt]', 'change', (el) => upT(t.id, (x) => (x.summaryImages[Number(el.dataset.capt)].caption = el.value)));
+      on(root, '[data-pdel]', 'click', (b) => upT(t.id, (x) => x.summaryImages.splice(Number(b.dataset.pdel), 1)));
+      const move = (i, d) => upT(t.id, (x) => x.summaryImages.splice(i + d, 0, ...x.summaryImages.splice(i, 1)));
+      on(root, '[data-pup]', 'click', (b) => move(Number(b.dataset.pup), -1));
+      on(root, '[data-pdown]', 'click', (b) => move(Number(b.dataset.pdown), 1));
       root.querySelector('[data-word]').onclick = () => downloadWord(S.db.tournaments.find((x) => x.id === t.id)).catch((e) => toast(e.message, 'error'));
       on(root, '[data-ov]', 'change', (el) =>
         upT(t.id, (x) => {
@@ -1569,7 +1617,7 @@ function cobrosTab(t) {
           <td><b class="${r.balance < 0 ? 'neg' : r.balance > 0 ? 'pos' : ''}">${r.balance < 0 ? 'Debe ' + money(-r.balance, cur) : r.balance > 0 ? 'Recibe ' + money(r.balance, cur) : '—'}</b></td><td>${st(r)}</td></tr>`
         )
         .join('')}</tbody></table></div>
-      <p class="small muted">Saldo = premio + jackpot − entradas (buy-in, recompras, add on, lucky loser) − fee − otros. En "Otros" va la comida u otros gastos de cada jugador. "Debe" es lo que el jugador tiene que pagar; "Recibe" es lo que se le entrega descontando lo que debía. Esta sección solo la ve el administrador.</p></div>`,
+      <p class="small muted">Saldo = premio + jackpot − entradas (buy-in, recompras, add on, re-entry) − fee − otros. En "Otros" va la comida u otros gastos de cada jugador. "Debe" es lo que el jugador tiene que pagar; "Recibe" es lo que se le entrega descontando lo que debía. Esta sección solo la ve el administrador.</p></div>`,
     bind(root) {
       on(root, '[data-paid]', 'click', (b) =>
         upT(t.id, (x) => {

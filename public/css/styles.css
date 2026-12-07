@@ -420,3 +420,9 @@ body.tv-mode { background: #06110c; overflow: hidden; }
 .vision-box { margin-top: 8px; }
 .vision-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0; }
 .vision-row .lbl { min-width: 110px; font-weight: 600; }
+
+.sum-photo { margin: 18px 0; text-align: center; }
+.sum-photo img.photo { max-width: 100%; height: auto; border-radius: 8px; }
+.sum-photo figcaption { font-size: 0.9em; opacity: 0.8; margin-top: 6px; }
+.sum-photo-edit { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.sum-photo-edit .fld { flex: 1; min-width: 200px; }

@@ -1,5 +1,5 @@
 {
- "version": 108,
+ "version": 109,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5878,7 +5878,7 @@
    "summary": {
     "overrides": {
      "title": "¡Lander arrasa en Santiago, se lleva la penúltima fecha y pasa a liderar el ranking!",
-     "intro": "Fecha 11, la penúltima de la temporada, se jugó en Santiago en formato freezeout con 15 jugadores (1 invitada, Ariana). Llegábamos con el ranking al rojo vivo: Meli lideraba con 65 puntos, pero Lander la seguía a solo 2 (63) y más atrás Billy y Miguel, empatados con 58, todavía soñaban con el título. El bounty de la noche era KC, ganadora de la fecha anterior: quien la eliminara sumaba un punto extra. El lucky loser trabajó horas extra: Miguel, Joan, Xelo, Edgar, KC, Julio y Ariana tuvieron que volver a comprar antes de que empezaran las eliminaciones definitivas.",
+     "intro": "Fecha 11, la penúltima de la temporada, se jugó en Santiago en formato freezeout con 15 jugadores (1 invitada, Ariana). Llegábamos con el ranking al rojo vivo: Meli lideraba con 65 puntos, pero Lander la seguía a solo 2 (63) y más atrás Billy y Miguel, empatados con 58, todavía soñaban con el título. El bounty de la noche era KC, ganadora de la fecha anterior: quien la eliminara sumaba un punto extra. El re-entry trabajó horas extra: Miguel, Joan, Xelo, Edgar, KC, Julio y Ariana tuvieron que volver a entrar antes de que empezaran las eliminaciones definitivas.",
      "emxb5qy2739yv6g": "Abre la cuenta de eliminados Serrano (lugar 15), que no creyó en la fuerza de la mano de Calico y desde la ciega grande se jugó el torneo con 44 preflop. Calico lo estaba esperando con KK, el board 529 J 8 con cuatro tréboles le terminó de dar el color a Calico y Serrano se despide primero de la noche.",
      "emxb6q64nlo8rrc": "Lugar 14 para Joan, sexto del ranking, que decidió jugarse el torneo en el flip: Miguel va all in preflop con A8 de picas y Joan paga con 55. El board 6K9 8 T le regala el par de ochos a Miguel y Joan se va sin sumar puntos, dejando escapar una oportunidad clave en la pelea por la parte alta.",
      "emxb72tls051ave": "Lugar 13 para Andres, quinto del ranking, que va all in preflop con QQ. Calico, que a esa altura ya era el chip líder de la mesa, después de pensarlo un buen rato paga con AK de tréboles; la K en el flop (68K) y el A en el river le dan dos pares a Calico y Andres se va sin sumar puntos, despidiéndose de la lucha por el título.",
@@ -5896,7 +5896,23 @@
      "winner": "¡Torneo para Rene Lander! Eliminó a 7 de los 14 jugadores, incluida toda la mesa final desde el sexto lugar, se cobró el bounty y se lleva $87.000 y 19 puntos. ¡FELICITACIONES!",
      "closing": "Con estos resultados Lander le quita el primer lugar a Meli y queda líder con 82 puntos, 15 por encima de Meli (67); Miguel sube al tercer lugar con 63, seguido de Billy (58), Andres (54) y KC (52). A falta de una sola fecha, el Grand Slam de enero, Lander depende de sí mismo para quedarse con la temporada y Meli necesita una gran noche para dar vuelta la historia."
     }
-   }
+   },
+   "summaryImages": [
+    {
+     "url": "data/uploads/2026-12-07-mxdbzvrblm6ssf.jpg",
+     "w": 1302,
+     "h": 1400,
+     "kind": "ranking",
+     "caption": "Así quedó el ranking después de la Fecha 11."
+    },
+    {
+     "url": "data/uploads/2026-12-07-mxdbzwy36eqi7l.jpg",
+     "w": 1400,
+     "h": 1099,
+     "kind": "cobros",
+     "caption": "Cobros de la Fecha 11."
+    }
+   ]
   },
   {
    "id": "s6t12",

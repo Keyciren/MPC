@@ -200,7 +200,7 @@ export function rebuyOpenAt(cfg, modality, levelIdx) {
   return r != null && r <= (Number(cfg.rebuyUntilLevel) || 0);
 }
 
-// ¿Se puede entrar como lucky loser en este punto? (freezeout, hasta el nivel indicado; 0 = sin límite)
+// ¿Se puede entrar como re-entry en este punto? (freezeout, hasta el nivel indicado; 0 = sin límite)
 export function luckyLoserOpenAt(cfg, modality, levelIdx) {
   if (modality !== 'freezeout' || !cfg.luckyLoserAllowed) return false;
   const until = Number(cfg.luckyLoserUntilLevel) || 0;
@@ -1119,7 +1119,7 @@ export function buildSummary(db, t) {
         ? `${left > 1 ? `A falta de ${left} fechas para el final de la temporada` : left === 1 ? 'En la última fecha de la temporada' : 'Esta fecha'}, ${rowsBefore[0].player.nickname || rowsBefore[0].player.name} llegaba como líder del ranking con ${rowsBefore[0].total} puntos${rowsBefore[1] ? `, seguido de ${rowsBefore[1].player.nickname || rowsBefore[1].player.name} (${rowsBefore[1].total})` : ''}${rowsBefore[2] ? ` y ${rowsBefore[2].player.nickname || rowsBefore[2].player.name} (${rowsBefore[2].total})` : ''}.`
         : '',
       t.modality === 'freezeout' && (t.entries || []).some((e) => e.luckyLoser)
-        ? `Hubo ${(t.entries || []).filter((e) => e.luckyLoser).length} lucky loser (${(t.entries || []).filter((e) => e.luckyLoser).map((e) => playerName(db, e.playerId)).join(', ')}) antes de que empezaran las eliminaciones definitivas.`
+        ? `Hubo ${(t.entries || []).filter((e) => e.luckyLoser).length} ${(t.entries || []).filter((e) => e.luckyLoser).length === 1 ? 're-entry' : 're-entries'} (${(t.entries || []).filter((e) => e.luckyLoser).map((e) => playerName(db, e.playerId)).join(', ')}) antes de que empezaran las eliminaciones definitivas.`
         : '',
       t.bountyPlayerId && !t.friendly ? `El bounty de la noche era ${playerName(db, t.bountyPlayerId)}: quien lo eliminara sumaba un punto extra.` : '',
     ]
@@ -1184,6 +1184,8 @@ export function buildSummary(db, t) {
       blocks.push({ kind: 'closing', key: 'closing', text: ov.closing || txt });
     }
   }
+  // Fotos al final del resumen (ranking como quedó, cobros, otras)
+  (t.summaryImages || []).forEach((img, i) => img && img.url && blocks.push({ kind: 'photo', key: 'photo' + i, text: img.caption || '', image: img }));
   return blocks;
 }
 

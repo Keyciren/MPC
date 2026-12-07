@@ -53,7 +53,7 @@ Se abre en <http://localhost:3000>. Ojo: **Publicar** sube los datos a GitHub ig
 - **Temporada y calendario**: N fechas por temporada; cada fecha puede tener varias opciones de día y se marca la final
   con un clic. Además: sede, modalidad (Rebuy/Freezeout), tipo (Normal/Grand Slam), dealers y trainee.
 - **Valores de la temporada**: buy-in Freezeout y Rebuy, recompra, add on, fee, fichas iniciales, de recompra y de
-  add on, hasta qué nivel se puede recomprar, lucky loser, % de premios, redondeo y estructura de ciegas. Cada fecha
+  add on, hasta qué nivel se puede recomprar, re-entry, % de premios, redondeo y estructura de ciegas. Cada fecha
   copia estos valores al prepararla y se pueden ajustar solo para esa fecha.
 - **Tablas de puntaje** editables (Normal por cantidad de jugadores y Grand Slam), precargadas con las del club.
 - **Fecha**:
@@ -64,7 +64,7 @@ Se abre en <http://localhost:3000>. Ojo: **Publicar** sube los datos a GitHub ig
      (+R/−R) y add on (una vez por jugador). En **Eliminar** se registra quién eliminó a quién, las cartas de cada uno,
      en qué calle fue el all in y quién lo hizo, el board y la foto de la mano.
      - En Rebuy, mientras el periodo está abierto, la eliminación puede ser una recompra.
-     - En Freezeout se ofrece el **lucky loser** (una vez por jugador).
+     - En Freezeout se ofrece el **re-entry** (una vez por jugador).
      - Tras cada eliminación definitiva se sugiere **balancear o romper mesas** y se aplica con un clic (o se mueve a
        mano con ⇄).
      - Además: jackpot (jugador, rival, mano, cartas, monto y foto), inscripción tardía y puntos extra para el ranking.
@@ -84,7 +84,7 @@ Se abre en <http://localhost:3000>. Ojo: **Publicar** sube los datos a GitHub ig
 - El **lugar** de cada jugador sale del orden de eliminaciones definitivas; el último en pie es el 1°.
 - Los **puntos** salen de la tabla del tipo de fecha (Normal/GS), según la columna que corresponde a la cantidad de
   inscritos. Con más jugadores que la columna más alta, se usa esa columna.
-- **Pozo** = buy-ins + recompras + add on + lucky losers. El **fee** se muestra aparte y no entra al pozo.
+- **Pozo** = buy-ins + recompras + add on + re-entries. El **fee** se muestra aparte y no entra al pozo.
 - Los **invitados** juegan, ocupan lugar y reciben premio, pero no aparecen en el ranking.
 
 ## Desarrollo
