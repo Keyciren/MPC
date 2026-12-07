@@ -1,5 +1,5 @@
 {
- "version": 109,
+ "version": 110,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5912,7 +5912,10 @@
      "kind": "cobros",
      "caption": "Cobros de la Fecha 11."
     }
-   ]
+   ],
+   "payments": {
+    "p_andres": 1796652231239
+   }
   },
   {
    "id": "s6t12",
