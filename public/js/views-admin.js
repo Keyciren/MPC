@@ -9,7 +9,6 @@ import {
   pickImage,
   cardsHtml,
   imgHtml,
-  imgSrc,
   on,
   pname,
   playerById,
@@ -23,7 +22,6 @@ import {
 import { CONFIG } from './config.js';
 import { clockAlerts } from './sound.js';
 import { downloadWord } from './word.js';
-import { visionKey, setVisionKey, recognizeCards } from './vision.js';
 import { rankingPhoto, cobrosPhoto } from './snap.js';
 import {
   uid,
@@ -1174,9 +1172,7 @@ async function bustDialog(tid, playerId, editId = null) {
       <div class="wide"><span class="lbl">Cartas en la mesa (board)</span><button type="button" class="cardbox" data-pick="board"></button>${lastBoard && !editId ? '<button type="button" class="link small" data-sameboard>usar el board de la mano anterior</button>' : ''}</div>
     </div>
     <label class="fld"><span>Comentario para el resumen (opcional)</span><textarea name="notes" rows="2" placeholder="Ej: a estas alturas Joan era el hitman absoluto de esa mesa">${esc(ev.notes || '')}</textarea></label>
-    <div class="fld"><span>Foto de la mano</span><div data-imgprev></div><div class="row wrap"><button type="button" class="btn sm ghost" data-img>📷 Subir foto</button><button type="button" class="btn sm ghost hidden" data-recog>🔍 Reconocer cartas de la foto</button></div>
-      <p class="small muted">${visionKey() ? 'Al subir la foto se reconocen solas las cartas del board y de cada jugador; tú indicas de quién es cada mano.' : 'Para reconocer las cartas de la foto automáticamente, agrega la llave de Claude en Ajustes → Reconocimiento de cartas.'}</p>
-      <div data-vision></div></div>
+    <div class="fld"><span>Foto de la mano</span><div data-imgprev></div><button type="button" class="btn sm ghost" data-img>📷 Subir foto</button></div>
     <div class="row end mt"><button class="btn ghost" data-cancel>Cancelar</button><button class="btn" data-save>Guardar</button></div>`,
     {
       wide: true,
@@ -1192,56 +1188,7 @@ async function bustDialog(tid, playerId, editId = null) {
           const ids = [ev.playerId, by].filter(Boolean);
           sel.innerHTML = ids.map((id) => `<option value="${id}" ${ev.allInPlayerId === id ? 'selected' : ''}>${esc(pname(id))}</option>`).join('');
         };
-        const drawImg = () => {
-          m.querySelector('[data-imgprev]').innerHTML = ev.image ? imgHtml(ev.image, 'small') : '';
-          m.querySelector('[data-recog]').classList.toggle('hidden', !ev.image || !visionKey());
-        };
-        // Reconocimiento de cartas en la foto: Claude detecta board y manos; el administrador dice de quién es cada mano
-        const vbox = m.querySelector('[data-vision]');
-        const recognize = async () => {
-          const btn = m.querySelector('[data-recog]');
-          btn.disabled = true;
-          vbox.innerHTML = '<p class="small"><span class="spin"></span> Reconociendo cartas en la foto…</p>';
-          let r;
-          try {
-            r = await recognizeCards(imgSrc(ev.image));
-          } catch (e) {
-            vbox.innerHTML = `<p class="small warn-text">No se pudieron reconocer las cartas: ${esc(e.message)}</p>`;
-            return;
-          } finally {
-            btn.disabled = false;
-          }
-          if (!r.board.length && !r.hands.length) {
-            vbox.innerHTML = '<p class="small warn-text">No se encontraron cartas boca arriba en la foto. Elígelas a mano.</p>';
-            return;
-          }
-          const byName = () => (m.querySelector('[name=by]').value ? pname(m.querySelector('[name=by]').value) : 'el que elimina');
-          const ownerSel = (i) => `<select data-owner="${i}">
-              <option value="p" ${i === 0 ? 'selected' : ''}>${esc(pname(ev.playerId))} (eliminado)</option>
-              <option value="by" ${i === 1 ? 'selected' : ''}>${esc(byName())}</option>
-              <option value="" ${i > 1 ? 'selected' : ''}>Otro jugador / ignorar</option></select>`;
-          vbox.innerHTML = `<div class="panel vision-box">
-            <p class="small"><b>Cartas reconocidas</b> — revisa que estén bien y elige de quién es cada mano.</p>
-            <div class="vision-row"><span class="lbl">Board</span>${r.board.length ? cardsHtml(r.board) : '<span class="muted">sin board</span>'}</div>
-            ${r.hands.map((h, i) => `<div class="vision-row"><span class="lbl">Mano ${i + 1}${h.where ? ` <small class="muted">(${esc(h.where)})</small>` : ''}</span>${cardsHtml(h.cards)}${ownerSel(i)}</div>`).join('')}
-            ${r.doubtful.length ? `<p class="small warn-text">Revisa estas cartas, no se veían con claridad: ${cardsHtml(r.doubtful, true)}</p>` : ''}
-            <div class="row wrap"><button type="button" class="btn sm" data-vapply>✓ Usar estas cartas</button><button type="button" class="btn sm ghost" data-vclose>Descartar</button></div>
-          </div>`;
-          vbox.querySelector('[data-vclose]').onclick = () => (vbox.innerHTML = '');
-          vbox.querySelector('[data-vapply]').onclick = () => {
-            const own = [...vbox.querySelectorAll('[data-owner]')].map((s) => s.value);
-            if (own.filter((o) => o === 'p').length > 1 || own.filter((o) => o === 'by').length > 1) return toast('Cada jugador puede tener solo una mano.', 'warn');
-            ev.board = [...r.board];
-            r.hands.forEach((h, i) => {
-              if (own[i] === 'p') ev.playerCards = [...h.cards];
-              if (own[i] === 'by') ev.byCards = [...h.cards];
-            });
-            drawCards();
-            vbox.innerHTML = `<p class="small ok-text">✓ Cartas cargadas. Ahora indica quién fue all in y en qué instancia${m.querySelector('[name=by]').value ? '' : ', y quién lo eliminó'}.</p>`;
-            m.querySelector('[name=street]').focus();
-          };
-        };
-        m.querySelector('[data-recog]').onclick = recognize;
+        const drawImg = () => (m.querySelector('[data-imgprev]').innerHTML = ev.image ? imgHtml(ev.image, 'small') : '');
         drawCards();
         drawAllin();
         drawImg();
@@ -1270,7 +1217,6 @@ async function bustDialog(tid, playerId, editId = null) {
           if (img) {
             ev.image = img;
             drawImg();
-            if (visionKey()) recognize();
           }
         };
         m.querySelector('[data-cancel]').onclick = () => close(null);
@@ -1697,13 +1643,6 @@ export function settingsView() {
       <div data-qrbox class="qr-box hidden"></div>
       <p class="small muted">Importante: el QR contiene tu llave de administrador. No lo compartas ni le tomes captura para enviarla; muéstralo solo a tus dispositivos. Si se filtra, borra el token en GitHub (Settings → Developer settings → Personal access tokens) y crea otro. Los correos de los jugadores no viajan en el QR: para tenerlos en el otro dispositivo usa el respaldo.</p>
     </div>
-    <div class="panel"><h3>🔍 Reconocimiento de cartas</h3>
-      <p class="small">Al subir la foto de una mano de eliminación, Claude (IA de Anthropic) reconoce las cartas del board y de cada jugador; tú solo indicas de quién es cada mano, quién fue all in y en qué momento.
-      Necesita una llave de la API de Claude: créala en <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> (cuenta de la Consola de Claude, con saldo prepagado; cada foto cuesta unos pocos pesos).</p>
-      <p class="small muted">La llave se guarda solo en este navegador: no se publica ni viaja en el QR de vinculación. En cada dispositivo que la use hay que pegarla aquí.</p>
-      <div class="row wrap"><input type="password" class="link-input" data-vkey placeholder="sk-ant-…" value="${visionKey() ? '••••••••' : ''}" autocomplete="off"><button class="btn" data-vsave>Guardar llave</button>${visionKey() ? '<button class="btn ghost" data-vdel>Quitar llave</button>' : ''}</div>
-      <p class="small ${visionKey() ? 'ok-text' : 'muted'}">${visionKey() ? '✓ Llave configurada en este navegador.' : 'Sin llave: las cartas se eligen a mano.'}</p>
-    </div>
     <div class="panel"><h3>Respaldo</h3>
       <p class="small">Descarga un archivo con todos los datos (incluye correos). Sirve para guardar una copia o para administrar desde otro computador o celular.</p>
       <div class="row wrap"><button class="btn ghost" data-backup>⬇ Descargar respaldo</button><button class="btn ghost" data-restore>⬆ Cargar respaldo</button></div>
@@ -1711,21 +1650,6 @@ export function settingsView() {
     bind(root) {
       bindFields(root, (db) => db.settings);
       root.querySelector('[data-pub]').onclick = () => publish();
-      root.querySelector('[data-vsave]').onclick = () => {
-        const v = root.querySelector('[data-vkey]').value.trim();
-        if (!v || v.startsWith('•')) return toast('Pega la llave de la API de Claude.', 'warn');
-        if (!v.startsWith('sk-ant-')) return toast('La llave debe empezar con sk-ant-', 'warn');
-        setVisionKey(v);
-        toast('Llave guardada en este navegador');
-        refresh();
-      };
-      const vd = root.querySelector('[data-vdel]');
-      if (vd)
-        vd.onclick = () => {
-          setVisionKey('');
-          toast('Llave quitada');
-          refresh();
-        };
       const box = root.querySelector('[data-qrbox]');
       const hide = root.querySelector('[data-qrhide]');
       root.querySelector('[data-qr]').onclick = async () => {
