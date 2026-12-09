@@ -1,5 +1,5 @@
 {
- "version": 110,
+ "version": 111,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5914,7 +5914,12 @@
     }
    ],
    "payments": {
-    "p_andres": 1796652231239
+    "p_andres": 1796652231239,
+    "p_xelo": 1796670198192,
+    "p_kari": 1796670203480,
+    "pmxarzvu5z0hnka": 1796670205338,
+    "p_billy": 1796670217147,
+    "p_serrano": 1796670230970
    }
   },
   {
