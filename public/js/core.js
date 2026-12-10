@@ -412,9 +412,8 @@ export function mutateCaja(fn, opts) {
 }
 // Socios para la tabla de cuotas: jugadores activos o con historial de cuota (sin invitados).
 export function cajaSocios(c) {
-  const has = (id) => c.cuotas && c.cuotas[id] && Object.keys(c.cuotas[id]).length;
   return (S.db.players || [])
-    .filter((p) => !p.guest && (p.active !== false || has(p.id)))
+    .filter((p) => !p.guest && c.cuotas && p.id in c.cuotas)
     .sort((a, b) => pname(a.id).localeCompare(pname(b.id), 'es'));
 }
 

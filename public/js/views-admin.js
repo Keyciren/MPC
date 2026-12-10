@@ -1742,6 +1742,7 @@ let cajaYear = null;
 
 function cajaCuotasAdmin(c, players) {
   const a = cajaYear, ms = mesesDeAnio(c, a);
+  const others = (S.db.players || []).filter((p) => !p.guest && !(c.cuotas && p.id in c.cuotas)).sort((x, y) => pname(x.id).localeCompare(pname(y.id), 'es'));
   const head = `<tr><th>Socio</th>${ms.map((m) => `<th>${mesCorto(m)}</th>`).join('')}<th>Pagó</th></tr>`;
   const rows = players
     .map((p) => {
@@ -1754,12 +1755,13 @@ function cajaCuotasAdmin(c, players) {
           return `<td class="cq ed ${cls}" data-cq data-pid="${p.id}" data-m="${m}" role="button" tabindex="0" title="${esc(pname(p.id))} · ${mesLabel(m)}">${txt}</td>`;
         })
         .join('');
-      return `<tr><td class="cqn">${esc(pname(p.id))}</td>${cells}<td class="cqr">${ap ? ok + '/' + ap : '—'}</td></tr>`;
+      return `<tr><td class="cqn">${esc(pname(p.id))} <button class="btn xs ghost danger" data-delsocio="${p.id}" title="Quitar de cuotas">×</button></td>${cells}<td class="cqr">${ap ? ok + '/' + ap : '—'}</td></tr>`;
     })
     .join('');
   const tot = `<tr class="cqtot"><td>Total cuotas</td>${ms.map((m) => `<td>${cajaCuotaMes(c, m) ? money(cajaCuotaMes(c, m)) : '·'}</td>`).join('')}<td>${money(ms.reduce((t, m) => t + cajaCuotaMes(c, m), 0))}</td></tr>`;
   return `<div class="row between wrap"><p class="small muted">Toca una celda: ✓ pagó · ✗ no pagó · — no corresponde.</p><label class="fld inline"><span>Año</span><select data-year class="caja-year">${cajaAnios(c).map((y) => `<option value="${y}" ${y === a ? 'selected' : ''}>${y}</option>`).join('')}</select></label></div>
-    <div class="table-wrap"><table class="tbl caja"><thead>${head}</thead><tbody>${rows}${tot}</tbody></table></div>`;
+    <div class="table-wrap"><table class="tbl caja"><thead>${head}</thead><tbody>${rows}${tot}</tbody></table></div>
+    ${others.length ? `<div class="row mt"><label class="fld inline"><span>Agregar socio</span><select data-addsocio class="caja-year"><option value="">— elegir jugador —</option>${others.map((p) => `<option value="${p.id}">${esc(pname(p.id))}</option>`).join('')}</select></label></div>` : ''}`;
 }
 
 function cajaFlujoAdmin(c) {
@@ -1834,6 +1836,8 @@ export function cajaAdminView() {
         const f = el.dataset.cajaset, n = Math.round(parseFloat(String(el.value).replace(/[^\d.-]/g, '')) || 0);
         mutateCaja((caja) => { if (f === 'ajuste') caja.ajuste = n; else if (f === 'cuotaMensual') caja.cuotaMensual = Math.max(0, n); else if (f === 'saldoInicial') caja.saldoInicial = n; });
       });
+      on(root, '[data-addsocio]', 'change', (el) => { const id = el.value; if (!id) return; mutateCaja((caja) => { if (!caja.cuotas[id]) caja.cuotas[id] = {}; }); });
+      on(root, '[data-delsocio]', 'click', async (el) => { const id = el.dataset.delsocio; if (!(await confirmDlg('¿Quitar a ' + pname(id) + ' de las cuotas? Se borra su historial de cuotas.'))) return; mutateCaja((caja) => { delete caja.cuotas[id]; }); });
     },
   };
 }
