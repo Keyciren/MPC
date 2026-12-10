@@ -1,6 +1,10 @@
 import { soundOn, soundReady, setSound, play } from './sound.js';
-import { S, esc, cardsHtml, imgHtml, fmtDate, pname, currentSeason, on, isAdmin, playerById } from './core.js';
+import { S, esc, cardsHtml, imgHtml, fmtDate, pname, currentSeason, on, isAdmin, playerById, getCaja, cajaSocios } from './core.js';
 import {
+  cajaAnios,
+  mesesDeAnio,
+  mesCorto,
+  cajaCuotaMes,
   ranking,
   seasonTournaments,
   results,
@@ -708,3 +712,36 @@ export function statsView(q) {
 }
 
 export { MODALITY, TYPE, STATUS, entryState, tournamentConfig, pointColumn };
+
+// ---------- Caja del club: cuotas (vista de jugador, solo lectura) ----------
+export function cajaView() {
+  const c = getCaja();
+  const anios = cajaAnios(c);
+  const players = cajaSocios(c);
+  const last = anios.length - 1;
+  const cell = (v) => {
+    if (v === undefined) return '<td class="cq na">—</td>';
+    return v > 0 ? '<td class="cq ok">✓</td>' : '<td class="cq no">✗</td>';
+  };
+  const pane = (a, i) => {
+    const ms = mesesDeAnio(c, a);
+    const head = `<tr><th>Socio</th>${ms.map((m) => `<th>${mesCorto(m)}</th>`).join('')}<th>Pagó</th></tr>`;
+    const rows = players
+      .map((p) => {
+        const pg = (c.cuotas && c.cuotas[p.id]) || {};
+        let ap = 0, ok = 0;
+        const cells = ms.map((m) => { const v = pg[m]; if (v !== undefined) { ap++; if (v > 0) ok++; } return cell(v); }).join('');
+        return `<tr><td class="cqn">${esc(pname(p.id))}</td>${cells}<td class="cqr">${ap ? ok + '/' + ap : '—'}</td></tr>`;
+      })
+      .join('');
+    const tot = `<tr class="cqtot"><td>Total</td>${ms.map((m) => `<td>${cajaCuotaMes(c, m) ? money(cajaCuotaMes(c, m)) : '·'}</td>`).join('')}<td></td></tr>`;
+    return `<div data-pane="y${a}" class="${i === last ? '' : 'hidden'}"><div class="table-wrap"><table class="tbl caja"><thead>${head}</thead><tbody>${rows}${tot}</tbody></table></div></div>`;
+  };
+  return {
+    html: `<h2>Caja del club · Cuotas</h2>
+      <p class="small muted">Estado de las cuotas mensuales de cada socio. ✓ pagó · ✗ no pagó · — no corresponde.</p>
+      <div class="tabs" data-tabs>${anios.map((a, i) => `<button class="${i === last ? 'on' : ''}" data-tab="y${a}">${a}</button>`).join('')}</div>
+      ${anios.map((a, i) => pane(a, i)).join('')}`,
+  };
+}
+

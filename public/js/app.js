@@ -1,7 +1,7 @@
 import { clockAlerts, announceTv } from './sound.js';
 import { S, loadDb, isAdmin, logout, setRerender, esc, toast, publish, fetchPublished, CONFIG, checkRemote, adoptRemote, confirmDlg, login } from './core.js';
-import { bindSound, tvView, historyView, homeView, calendarView, tournamentView, rankingView, pointsView, statsView, bindTabs, clockState, fmtMs } from './views-public.js';
-import { loginView, playersView, seasonAdminView, pointsAdminView, tournamentAdminView, settingsView, cobrosView } from './views-admin.js';
+import { bindSound, tvView, historyView, homeView, calendarView, tournamentView, rankingView, pointsView, statsView, bindTabs, clockState, fmtMs, cajaView } from './views-public.js';
+import { loginView, playersView, seasonAdminView, pointsAdminView, tournamentAdminView, settingsView, cobrosView, cajaAdminView } from './views-admin.js';
 
 const main = document.getElementById('main');
 const nav = document.getElementById('nav');
@@ -24,6 +24,7 @@ function route() {
   if (a === 'puntajes') return pointsView();
   if (a === 'estadisticas') return statsView(q);
   if (a === 'historial') return historyView();
+  if (a === 'caja') return cajaView();
   if (a === 'pantalla') return tvView();
   if (a === 'login') return loginView();
   if (a === 'admin') {
@@ -34,6 +35,7 @@ function route() {
     if (b === 'fecha' && c) return tournamentAdminView(c);
     if (b === 'ajustes') return settingsView();
     if (b === 'cobros') return cobrosView();
+    if (b === 'caja') return cajaAdminView();
     return seasonAdminView(q);
   }
   return { html: '<p>Página no encontrada.</p>' };
@@ -56,9 +58,10 @@ function renderNav() {
       ${link('#/puntajes', 'Puntajes')}
       ${link('#/estadisticas', 'Estadísticas')}
       ${link('#/historial', 'Historial')}
+      ${link('#/caja', 'Caja')}
       ${
         isAdmin()
-          ? `<span class="sep"></span>${S.remoteNewer ? `<button class="btn sm danger" data-remotenewer title="Se publicó una versión más nueva desde otro lugar">⚠ Hay una versión nueva</button>` : ''}<button class="btn sm ${S.dirty ? '' : 'ghost'} pub-btn" data-publish ${S.publishing ? 'disabled' : ''} title="${S.dirty ? 'Hay cambios guardados solo en este navegador' : 'Todo publicado'}">${S.publishing ? 'Publicando…' : S.dirty ? '⬆ Publicar cambios' : '✓ Publicado'}</button>${link('#/admin/temporada', 'Temporada')}${link('#/admin/jugadores', 'Jugadores')}${link('#/admin/cobros', 'Cobros')}${link('#/admin/puntajes', 'Editar puntajes')}${link('#/admin/ajustes', 'Ajustes')}<a href="#" data-logout>Salir</a>`
+          ? `<span class="sep"></span>${S.remoteNewer ? `<button class="btn sm danger" data-remotenewer title="Se publicó una versión más nueva desde otro lugar">⚠ Hay una versión nueva</button>` : ''}<button class="btn sm ${S.dirty ? '' : 'ghost'} pub-btn" data-publish ${S.publishing ? 'disabled' : ''} title="${S.dirty ? 'Hay cambios guardados solo en este navegador' : 'Todo publicado'}">${S.publishing ? 'Publicando…' : S.dirty ? '⬆ Publicar cambios' : '✓ Publicado'}</button>${link('#/admin/temporada', 'Temporada')}${link('#/admin/jugadores', 'Jugadores')}${link('#/admin/cobros', 'Cobros')}${link('#/admin/caja', 'Caja del club')}${link('#/admin/puntajes', 'Editar puntajes')}${link('#/admin/ajustes', 'Ajustes')}<a href="#" data-logout>Salir</a>`
           : `<a href="#/login" class="admin-link">Admin</a>`
       }
     </div>`;

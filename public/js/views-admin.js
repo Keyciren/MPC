@@ -18,12 +18,28 @@ import {
   fmtDate,
   refresh,
   publish,
+  getCaja,
+  mutateCaja,
+  cajaSocios,
 } from './core.js';
 import { CONFIG } from './config.js';
 import { clockAlerts } from './sound.js';
 import { downloadWord } from './word.js';
 import { rankingPhoto, cobrosPhoto } from './snap.js';
 import {
+  CAJA_ING,
+  CAJA_GAS,
+  cajaAnios,
+  mesesDeAnio,
+  mesCorto,
+  mesLabel,
+  cajaCuotaMes,
+  cajaIngMes,
+  cajaGasMes,
+  cajaFlujoMes,
+  cajaAcum,
+  cajaSaldo,
+  cajaMeses,
   uid,
   defaultSeasonConfig,
   buildConfig,
@@ -1719,3 +1735,106 @@ export function settingsView() {
 }
 
 export { results, defaultLevels, outEvents, tableOf };
+
+// ---------- Caja del club (admin): cuotas, flujo de caja y cuentas ----------
+let cajaSec = 'cuotas';
+let cajaYear = null;
+
+function cajaCuotasAdmin(c, players) {
+  const a = cajaYear, ms = mesesDeAnio(c, a);
+  const head = `<tr><th>Socio</th>${ms.map((m) => `<th>${mesCorto(m)}</th>`).join('')}<th>Pagó</th></tr>`;
+  const rows = players
+    .map((p) => {
+      const pg = (c.cuotas && c.cuotas[p.id]) || {};
+      let ap = 0, ok = 0;
+      const cells = ms
+        .map((m) => {
+          const v = pg[m]; let cls, txt;
+          if (v === undefined) { cls = 'na'; txt = '—'; } else if (v > 0) { cls = 'ok'; txt = '✓'; ap++; ok++; } else { cls = 'no'; txt = '✗'; ap++; }
+          return `<td class="cq ed ${cls}" data-cq data-pid="${p.id}" data-m="${m}" role="button" tabindex="0" title="${esc(pname(p.id))} · ${mesLabel(m)}">${txt}</td>`;
+        })
+        .join('');
+      return `<tr><td class="cqn">${esc(pname(p.id))}</td>${cells}<td class="cqr">${ap ? ok + '/' + ap : '—'}</td></tr>`;
+    })
+    .join('');
+  const tot = `<tr class="cqtot"><td>Total cuotas</td>${ms.map((m) => `<td>${cajaCuotaMes(c, m) ? money(cajaCuotaMes(c, m)) : '·'}</td>`).join('')}<td>${money(ms.reduce((t, m) => t + cajaCuotaMes(c, m), 0))}</td></tr>`;
+  return `<div class="row between wrap"><p class="small muted">Toca una celda: ✓ pagó · ✗ no pagó · — no corresponde.</p><label class="fld inline"><span>Año</span><select data-year class="caja-year">${cajaAnios(c).map((y) => `<option value="${y}" ${y === a ? 'selected' : ''}>${y}</option>`).join('')}</select></label></div>
+    <div class="table-wrap"><table class="tbl caja"><thead>${head}</thead><tbody>${rows}${tot}</tbody></table></div>`;
+}
+
+function cajaFlujoAdmin(c) {
+  const a = cajaYear, ms = mesesDeAnio(c, a);
+  const num = (n) => (n ? money(n) : '·');
+  const head = `<tr><th>Concepto</th>${ms.map((m) => `<th>${mesCorto(m)}</th>`).join('')}<th>Año</th></tr>`;
+  const cuota = `<tr><td class="cqn">Cuotas</td>${ms.map((m) => `<td>${num(cajaCuotaMes(c, m))}</td>`).join('')}<td>${num(ms.reduce((t, m) => t + cajaCuotaMes(c, m), 0))}</td></tr>`;
+  const inRow = ([k, l]) => { const I = (c.ingresos && c.ingresos[k]) || {}; const cells = ms.map((m) => `<td><input class="flin" inputmode="numeric" data-flrow="${k}" data-m="${m}" value="${I[m] || ''}" placeholder="0"></td>`).join(''); return `<tr><td class="cqn">${l}</td>${cells}<td>${num(ms.reduce((t, m) => t + (+I[m] || 0), 0))}</td></tr>`; };
+  const gaRow = ([k, l]) => { const G = (c.gastos && c.gastos[k]) || {}; const cells = ms.map((m) => `<td><input class="flin" inputmode="numeric" data-flrow="${k}" data-m="${m}" value="${G[m] || ''}" placeholder="0"></td>`).join(''); const t = ms.reduce((s, m) => s + (+G[m] || 0), 0); return `<tr><td class="cqn">${l}</td>${cells}<td class="neg">${t ? '−' + money(t) : '·'}</td></tr>`; };
+  const totIn = `<tr class="sum"><td class="cqn">Total ingresos</td>${ms.map((m) => `<td>${num(cajaIngMes(c, m))}</td>`).join('')}<td>${num(ms.reduce((t, m) => t + cajaIngMes(c, m), 0))}</td></tr>`;
+  const totGa = `<tr class="sum"><td class="cqn">Total gastos</td>${ms.map((m) => { const g = cajaGasMes(c, m); return `<td class="neg">${g ? '−' + money(g) : '·'}</td>`; }).join('')}<td class="neg">${(() => { const g = ms.reduce((t, m) => t + cajaGasMes(c, m), 0); return g ? '−' + money(g) : '·'; })()}</td></tr>`;
+  const flujo = `<tr class="big"><td class="cqn">Flujo del mes</td>${ms.map((m) => { const f = cajaFlujoMes(c, m); return `<td class="${f < 0 ? 'neg' : 'pos'}">${money(f)}</td>`; }).join('')}<td>${money(ms.reduce((t, m) => t + cajaFlujoMes(c, m), 0))}</td></tr>`;
+  const acum = `<tr class="big"><td class="cqn">Saldo acumulado</td>${ms.map((m) => `<td>${money(cajaAcum(c, m))}</td>`).join('')}<td>${money(cajaAcum(c, ms[ms.length - 1]))}</td></tr>`;
+  return `<div class="row between wrap"><p class="small muted">Edita ingresos y gastos; cuotas, totales y saldo se calculan solos. Gastos en positivo (se muestran en rojo).</p><label class="fld inline"><span>Año</span><select data-year class="caja-year">${cajaAnios(c).map((y) => `<option value="${y}" ${y === a ? 'selected' : ''}>${y}</option>`).join('')}</select></label></div>
+    <div class="table-wrap"><table class="tbl caja flux"><thead>${head}</thead><tbody>${cuota}${CAJA_ING.map(inRow).join('')}${totIn}${CAJA_GAS.map(gaRow).join('')}${totGa}${flujo}${acum}</tbody></table></div>`;
+}
+
+function cajaCuentasAdmin(c, players) {
+  const anios = cajaAnios(c);
+  const saldo = cajaSaldo(c);
+  const sumaMov = (+c.saldoInicial || 0) + cajaMeses(c).reduce((t, m) => t + cajaFlujoMes(c, m), 0);
+  const totIng = cajaMeses(c).reduce((t, m) => t + cajaIngMes(c, m), 0);
+  const totGas = cajaMeses(c).reduce((t, m) => t + cajaGasMes(c, m), 0);
+  const cards = `<div class="stats-row"><div><b>${money(saldo)}</b><span>Saldo actual</span></div><div><b class="pos">${money(totIng)}</b><span>Ingresos históricos</span></div><div><b class="neg">−${money(totGas)}</b><span>Gastos históricos</span></div><div><b>${players.length}</b><span>Socios</span></div></div>`;
+  const yrRows = anios
+    .map((a) => { const ms = mesesDeAnio(c, a); const ing = ms.reduce((t, m) => t + cajaIngMes(c, m), 0), gas = ms.reduce((t, m) => t + cajaGasMes(c, m), 0), fl = ing - gas; return `<tr><td>${a}</td><td class="pos">${money(ing)}</td><td class="neg">${gas ? '−' + money(gas) : '·'}</td><td class="${fl < 0 ? 'neg' : 'pos'}">${money(fl)}</td><td>${money(cajaAcum(c, ms[ms.length - 1]))}</td></tr>`; })
+    .join('');
+  const yr = `<div class="panel"><h3>Resumen por año</h3><div class="table-wrap"><table class="tbl"><thead><tr><th>Año</th><th>Ingresos</th><th>Gastos</th><th>Flujo neto</th><th>Saldo fin de año</th></tr></thead><tbody>${yrRows}</tbody></table></div></div>`;
+  const ajuste = `<div class="panel"><h3>Ajustes</h3><div class="form-grid">
+    <label class="fld"><span>Cuota mensual ($)</span><input inputmode="numeric" data-cajaset="cuotaMensual" value="${+c.cuotaMensual || 0}"></label>
+    <label class="fld"><span>Saldo inicial ($)</span><input inputmode="numeric" data-cajaset="saldoInicial" value="${+c.saldoInicial || 0}"></label>
+    <label class="fld"><span>Ajuste de saldo ($)</span><input inputmode="numeric" data-cajaset="ajuste" value="${+c.ajuste || 0}"></label>
+  </div><p class="small muted">El “saldo inicial” es lo acumulado antes de 2022 (${money(+c.saldoInicial || 0)}). El “ajuste” se suma al saldo actual para cuadrarlo con el saldo real de la cuenta.</p></div>`;
+  let ev = '';
+  if (c.eventos && c.eventos.length) ev = `<div class="panel"><h3>Cenas de fin de año</h3><div class="table-wrap"><table class="tbl"><thead><tr><th>Año</th><th>Detalle</th><th>Comensales</th><th>Total</th></tr></thead><tbody>${c.eventos.slice().sort((x, y) => x.anio - y.anio).map((e) => `<tr><td>${e.anio}</td><td>${(e.items || []).map((i) => esc(i.item)).join(', ') || '—'}</td><td>${e.comensales || '—'}</td><td class="neg">−${money(e.total)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  const note = `<div class="panel warn"><p class="small">Nota: la planilla original mostraba un saldo final de $762.403, pero la suma real de los movimientos da <b>${money(sumaMov)}</b> (la fila “Flujo Acumulado” del Excel tenía errores de fórmula en 2025–2026). Revisa contra el saldo real de la cuenta; si corresponde, usa el “Ajuste de saldo”.</p></div>`;
+  return `${cards}${note}${yr}${ajuste}${ev}`;
+}
+
+export function cajaAdminView() {
+  const c = getCaja();
+  const anios = cajaAnios(c);
+  if (!cajaYear || !anios.includes(cajaYear)) cajaYear = anios[anios.length - 1];
+  const players = cajaSocios(c);
+  const secs = [['cuotas', 'Cuotas'], ['flujo', 'Flujo de caja'], ['cuentas', 'Cuentas del club']];
+  if (!secs.some((s) => s[0] === cajaSec)) cajaSec = 'cuotas';
+  const secTabs = `<div class="tabs">${secs.map(([k, l]) => `<button class="${cajaSec === k ? 'on' : ''}" data-sec="${k}">${l}</button>`).join('')}</div>`;
+  const show = (k) => (cajaSec === k ? '' : 'hidden');
+  return {
+    html: `<h2>Caja del club</h2>
+      <p class="small muted">Cuotas de socios, flujo de caja y cuentas del club. El flujo y las cuentas solo los ves tú (admin); los jugadores ven solo la tabla de cuotas en <a href="#/caja">Caja</a>. Recuerda <b>⬆ Publicar cambios</b> para guardarlos.</p>
+      ${secTabs}
+      <div data-sp="cuotas" class="${show('cuotas')}">${cajaCuotasAdmin(c, players)}</div>
+      <div data-sp="flujo" class="${show('flujo')}">${cajaFlujoAdmin(c)}</div>
+      <div data-sp="cuentas" class="${show('cuentas')}">${cajaCuentasAdmin(c, players)}</div>`,
+    bind(root) {
+      on(root, '[data-sec]', 'click', (b) => {
+        cajaSec = b.dataset.sec;
+        root.querySelectorAll('[data-sec]').forEach((x) => x.classList.toggle('on', x === b));
+        root.querySelectorAll('[data-sp]').forEach((p) => p.classList.toggle('hidden', p.dataset.sp !== cajaSec));
+      });
+      on(root, '[data-year]', 'change', (el) => { cajaYear = el.value; refresh(); });
+      on(root, '[data-cq]', 'click', (el) => {
+        const id = el.dataset.pid, m = el.dataset.m;
+        mutateCaja((caja) => { const pg = (caja.cuotas[id] = caja.cuotas[id] || {}); const v = pg[m]; if (v === undefined) pg[m] = +caja.cuotaMensual || 0; else if (v > 0) pg[m] = 0; else delete pg[m]; });
+      });
+      on(root, '[data-flrow]', 'change', (el) => {
+        const row = el.dataset.flrow, m = el.dataset.m, n = Math.round(parseFloat(String(el.value).replace(/[^\d.-]/g, '')) || 0);
+        mutateCaja((caja) => { const grp = caja.ingresos[row] ? caja.ingresos : caja.gastos; if (!grp[row]) return; if (n > 0) grp[row][m] = Math.abs(n); else delete grp[row][m]; });
+      });
+      on(root, '[data-cajaset]', 'change', (el) => {
+        const f = el.dataset.cajaset, n = Math.round(parseFloat(String(el.value).replace(/[^\d.-]/g, '')) || 0);
+        mutateCaja((caja) => { if (f === 'ajuste') caja.ajuste = n; else if (f === 'cuotaMensual') caja.cuotaMensual = Math.max(0, n); else if (f === 'saldoInicial') caja.saldoInicial = n; });
+      });
+    },
+  };
+}
+

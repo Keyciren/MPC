@@ -423,3 +423,20 @@ body.tv-mode { background: #06110c; overflow: hidden; }
 .sum-photo figcaption { font-size: 0.9em; opacity: 0.8; margin-top: 6px; }
 .sum-photo-edit { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
 .sum-photo-edit .fld { flex: 1; min-width: 200px; }
+
+/* ---------- Caja del club ---------- */
+.tbl.caja th, .tbl.caja td { text-align: center; }
+.tbl.caja th:first-child, .tbl.caja td.cqn { text-align: left; white-space: nowrap; }
+.tbl.caja td.cq { font-weight: 700; }
+.tbl.caja td.cq.ok { color: var(--green); }
+.tbl.caja td.cq.no { color: var(--red); }
+.tbl.caja td.cq.na { color: var(--muted); }
+.tbl.caja td.cq.ed { cursor: pointer; }
+.tbl.caja td.cq.ed:hover { background: var(--panel2); }
+.tbl.caja td.cqr { color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tbl.caja tr.cqtot td, .tbl.caja tr.sum td { border-top: 1px solid var(--line); font-weight: 600; }
+.tbl.caja tr.big td { border-top: 2px solid var(--line); color: var(--accent); font-weight: 700; }
+.tbl.caja input.flin { width: 5.5em; text-align: right; background: var(--bg2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font: inherit; }
+.caja-year { background: var(--bg2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font: inherit; }
+.row.between { justify-content: space-between; align-items: flex-end; }
+

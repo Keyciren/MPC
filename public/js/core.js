@@ -2,7 +2,7 @@ import { RANKS, SUITS, cardLabel, isRed } from './logic.js';
 
 import { local, checkToken, commitFiles, remoteVersion, remoteDb } from './store.js';
 import { CONFIG } from './config.js';
-import { emptyDb, publicCopy, uid, setExtras } from './logic.js';
+import { emptyDb, publicCopy, uid, setExtras, CAJA_SEED } from './logic.js';
 
 export const S = {
   db: null,
@@ -398,6 +398,24 @@ export function currentSeason() {
 
 export function playerOptions(ids, selected, empty = '— Ninguno —') {
   return `<option value="">${esc(empty)}</option>` + ids.map((id) => `<option value="${id}" ${id === selected ? 'selected' : ''}>${esc(pname(id))}</option>`).join('');
+}
+
+// Caja del club: datos dentro de db.json. Si aún no existe, se usa la semilla cargada del Excel.
+export function getCaja() {
+  return (S.db && S.db.caja) || CAJA_SEED;
+}
+export function mutateCaja(fn, opts) {
+  return mutate((db) => {
+    if (!db.caja) db.caja = structuredClone(CAJA_SEED);
+    fn(db.caja);
+  }, opts);
+}
+// Socios para la tabla de cuotas: jugadores activos o con historial de cuota (sin invitados).
+export function cajaSocios(c) {
+  const has = (id) => c.cuotas && c.cuotas[id] && Object.keys(c.cuotas[id]).length;
+  return (S.db.players || [])
+    .filter((p) => !p.guest && (p.active !== false || has(p.id)))
+    .sort((a, b) => pname(a.id).localeCompare(pname(b.id), 'es'));
 }
 
 export { CONFIG };
