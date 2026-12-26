@@ -1,5 +1,5 @@
 {
- "version": 123,
+ "version": 124,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6065,19 +6065,19 @@
     },
     {
      "playerId": "pmy4q7bxb1liq7s",
-     "rebuys": 0,
+     "rebuys": 1,
      "addon": false,
      "luckyLoser": false
     },
     {
      "playerId": "pmy4q7iiyxh7rrh",
-     "rebuys": 0,
+     "rebuys": 1,
      "addon": false,
      "luckyLoser": false
     },
     {
      "playerId": "pmy4q7qcokn90g1",
-     "rebuys": 0,
+     "rebuys": 1,
      "addon": false,
      "luckyLoser": false
     },
@@ -6372,9 +6372,9 @@
    "initialTables": 2,
    "clock": {
     "level": 2,
-    "running": true,
-    "remaining": 900000,
-    "endsAt": 1798326369633
+    "running": false,
+    "remaining": 325216,
+    "endsAt": null
    }
   }
  ],
