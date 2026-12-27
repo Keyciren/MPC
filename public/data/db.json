@@ -1,5 +1,5 @@
 {
- "version": 168,
+ "version": 169,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6706,10 +6706,10 @@
    "winnerImage": null,
    "winnerCards": [],
    "charges": {
-    "pmy4q8e4wreiv5c": 14000,
-    "p_miguel": 11000,
-    "p_guillermo": 11000,
-    "pmy4q7qcokn90g1": 17000,
+    "pmy4q8e4wreiv5c": 9000,
+    "p_miguel": 9000,
+    "p_guillermo": 9000,
+    "pmy4q7qcokn90g1": 9000,
     "p_nadia": 9000,
     "p_joan": 18000,
     "p_kc": 9000,
@@ -6718,6 +6718,28 @@
     "p_andres": 9000,
     "p_edgar": 9000,
     "pmy4q7w57eh8n53": 9000
+   },
+   "tips": {
+    "p_guillermo": 2000,
+    "p_miguel": 2000,
+    "pmy4q8e4wreiv5c": 5000,
+    "pmy4q7qcokn90g1": 7000
+   },
+   "payments": {
+    "p_serrano": 1798392654798,
+    "p_nadia": 1798392656138,
+    "p_edgar": 1798392849056,
+    "p_andrea": 1798392851360,
+    "p_pancho": 1798394611097,
+    "pmy4q7bxb1liq7s": 1798394987223,
+    "p_kc": 1798394989092,
+    "pmy4q7iiyxh7rrh": 1798410346894,
+    "p_andres": 1798410379912,
+    "p_miguel": 1798410471930,
+    "p_guillermo": 1798410518625,
+    "pmy4q8e4wreiv5c": 1798410675255,
+    "pmy4q7qcokn90g1": 1798410806149,
+    "pmy4q7w57eh8n53": 1798410853557
    }
   }
  ],
