@@ -1,5 +1,5 @@
 {
- "version": 152,
+ "version": 153,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6096,36 +6096,22 @@
    ],
    "tables": [
     {
-     "id": "mesa1",
+     "id": "final",
      "number": 1,
+     "final": true,
      "dealer": {
       "playerId": "p_andres"
      },
      "seats": [
-      "p_andres",
       "pmy4q7iiyxh7rrh",
-      "p_pancho",
-      "p_joan",
-      "p_andrea",
-      "p_guillermo"
-     ]
-    },
-    {
-     "id": "mesa2",
-     "number": 2,
-     "dealer": {
-      "playerId": "p_kc"
-     },
-     "seats": [
-      "p_kc",
-      "p_miguel",
-      "p_edgar",
-      "p_serrano",
-      "pmy4q7bxb1liq7s",
       "pmy4q7qcokn90g1",
-      "pmy4q7w57eh8n53",
+      "p_joan",
+      "pmy4q8e4wreiv5c",
       "p_nadia",
-      "pmy4q8e4wreiv5c"
+      "p_andrea",
+      "p_miguel",
+      "pmy4q7bxb1liq7s",
+      "p_guillermo"
      ]
     }
    ],
@@ -6233,6 +6219,22 @@
      "outcome": "out",
      "level": 12,
      "ts": 1798339597596
+    },
+    {
+     "id": "emy5926g5gmsid8",
+     "type": "bust",
+     "playerId": "p_andres",
+     "byPlayerId": null,
+     "playerCards": [],
+     "byCards": [],
+     "board": [],
+     "street": "",
+     "allInPlayerId": "p_andres",
+     "notes": "Para variar se confio en una mano marginal y no le resulto",
+     "image": null,
+     "outcome": "out",
+     "level": 12,
+     "ts": 1798339791471
     }
    ],
    "jackpots": [],
@@ -6477,10 +6479,11 @@
    "initialTables": 2,
    "clock": {
     "level": 12,
-    "running": true,
-    "remaining": 1380000,
-    "endsAt": 1798340029132
-   }
+    "running": false,
+    "remaining": 52759,
+    "endsAt": null
+   },
+   "finalTableDrawn": true
   }
  ],
  "caja": {
