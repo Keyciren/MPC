@@ -962,12 +962,14 @@ export function settlement(t, settings, fin = {}) {
   const m = moneyByTournament(t, settings, fin);
   const paid = t.payments || {};
   const others = t.charges || {}; // "Otros": comida u otros gastos que anota el admin por jugador
+  const tips = t.tips || {}; // propina que deja cada jugador para el croupier
   return Object.entries(m)
     .map(([key, v]) => {
       // "Otros" (comida u otros gastos): lo que anotó el admin o, si no anotó nada, la comida de la planilla
       const o = key in others ? Number(others[key]) || 0 : v.c || 0;
-      const balance = (v.p || 0) + (v.j || 0) - (v.e || 0) - (v.f || 0) - o;
-      return { key, e: v.e || 0, f: v.f || 0, o, p: v.p || 0, j: v.j || 0, balance, paid: !!paid[key] };
+      const tip = Number(tips[key]) || 0;
+      const balance = (v.p || 0) + (v.j || 0) - (v.e || 0) - (v.f || 0) - o - tip;
+      return { key, e: v.e || 0, f: v.f || 0, o, tip, p: v.p || 0, j: v.j || 0, balance, paid: !!paid[key] };
     })
     .sort((a, b) => a.balance - b.balance);
 }

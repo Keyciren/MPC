@@ -400,6 +400,7 @@ test('cobros: saldo por jugador y pendientes', async () => {
   const db = { settings: { pointTables: m.defaultPointTables() }, players: [], tournaments: [t] };
   const rows = Object.fromEntries(m.settlement(t, db.settings, fin).map((r) => [r.key, r]));
   assert.equal(m.settlement({ ...t, charges: { b: 4000 } }, db.settings, fin).find((r) => r.key === 'b').balance, 30000, 'otros se descuenta');
+  assert.equal(m.settlement({ ...t, charges: { b: 4000 }, tips: { b: 2000 } }, db.settings, fin).find((r) => r.key === 'b').balance, 28000, 'la propina se descuenta');
   assert.equal(rows.a.balance, -29650);
   assert.equal(rows.b.balance, 34000);
   assert.equal(rows['g:Coke'].paid, true);

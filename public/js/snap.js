@@ -118,21 +118,25 @@ export async function cobrosPhoto(t, nameOf) {
   const cur = (t.config && t.config.currency) || '$';
   const rows = settlement(t, S.db.settings, S.fin || {});
   const m = (n) => (n ? money(n, cur) : '');
+  const hasTips = rows.some((r) => r.tip);
+  const tipsTotal = rows.reduce((a, r) => a + (r.tip || 0), 0);
   return tableImage({
     title: `Cobros de la ${t.label}`,
-    subtitle: `${S.db.settings.clubName || ''} · Saldo = premio + jackpot − entradas − fee − otros`,
+    subtitle: `${S.db.settings.clubName || ''} · Saldo = premio + jackpot − entradas − fee − otros${hasTips ? ' − propina' : ''}`,
     cols: [
       { label: 'Jugador', w: 190, align: 'left' },
       { label: 'Entradas', w: 105, align: 'right' },
       { label: 'Fee', w: 85, align: 'right' },
       { label: 'Otros', w: 85, align: 'right' },
+      ...(hasTips ? [{ label: 'Propina', w: 90, align: 'right' }] : []),
       { label: 'Premio', w: 105, align: 'right' },
       { label: 'Jackpot', w: 95, align: 'right' },
       { label: 'Saldo', w: 150, align: 'right', bold: true },
     ],
     rows: rows.map((r) => ({
-      cells: [nameOf(r.key), m(r.e), m(r.f), m(r.o), m(r.p), m(r.j), Math.round(r.balance) === 0 ? '—' : `${r.balance < 0 ? 'Debe' : 'Recibe'} ${money(Math.abs(r.balance), cur)}`],
-      colors: [null, null, null, null, null, null, r.balance < 0 ? C.neg : r.balance > 0 ? C.pos : C.muted],
+      cells: [nameOf(r.key), m(r.e), m(r.f), m(r.o), ...(hasTips ? [m(r.tip)] : []), m(r.p), m(r.j), Math.round(r.balance) === 0 ? '—' : `${r.balance < 0 ? 'Debe' : 'Recibe'} ${money(Math.abs(r.balance), cur)}`],
+      colors: [null, null, null, null, ...(hasTips ? [null] : []), null, null, r.balance < 0 ? C.neg : r.balance > 0 ? C.pos : C.muted],
     })),
+    note: hasTips ? `Propinas para el croupier: ${money(tipsTotal, cur)}` : '',
   });
 }

@@ -1563,30 +1563,40 @@ function cobrosTab(t) {
   const cur = (t.config && t.config.currency) || '$';
   const pendIn = rows.filter((r) => !r.paid && r.balance < 0).reduce((a, r) => a - r.balance, 0);
   const pendOut = rows.filter((r) => !r.paid && r.balance > 0).reduce((a, r) => a + r.balance, 0);
+  const tipsTotal = rows.reduce((a, r) => a + (r.tip || 0), 0);
   const st = (r) =>
     Math.round(r.balance) === 0
       ? '<span class="muted">sin saldo</span>'
       : `<button class="btn xs ${r.paid ? 'on' : r.balance < 0 ? 'danger' : ''}" data-paid="${esc(r.key)}">${r.paid ? '✓ Pagado' : r.balance < 0 ? 'Marcar pagado' : 'Marcar entregado'}</button>`;
   return {
     html: `<div class="panel"><div class="row between wrap"><h3>💰 Cobros de la fecha</h3>
-      <div class="stats-row"><div><b>${money(pendIn, cur)}</b><span>por cobrar</span></div><div><b>${money(pendOut, cur)}</b><span>premios por entregar</span></div></div></div>
+      <div class="stats-row"><div><b>${money(pendIn, cur)}</b><span>por cobrar</span></div><div><b>${money(pendOut, cur)}</b><span>premios por entregar</span></div><div><b>${money(tipsTotal, cur)}</b><span>propinas croupier</span></div></div></div>
       <div class="table-wrap"><table class="tbl money cobros">
-      <thead><tr><th>Jugador</th><th>Entradas</th><th>Fee</th><th>Otros (comida)</th><th>Premio</th><th>Jackpot</th><th>Saldo</th><th>Estado</th></tr></thead>
+      <thead><tr><th>Jugador</th><th>Entradas</th><th>Fee</th><th>Otros (comida)</th><th>Propina croupier</th><th>Premio</th><th>Jackpot</th><th>Saldo</th><th>Estado</th></tr></thead>
       <tbody>${rows
         .map(
           (r) => `<tr class="${r.paid ? 'dim' : ''}"><td>${esc(keyName(r.key))}</td><td>${money(r.e, cur)}</td><td>${money(r.f, cur)}</td>
           <td><input type="number" min="0" step="50" class="w-sm" data-charge="${esc(r.key)}" value="${r.o || ''}" placeholder="0" title="Comida u otros gastos de este jugador"></td>
+          <td><input type="number" min="0" step="500" class="w-sm" data-tip="${esc(r.key)}" value="${r.tip || ''}" placeholder="0" title="Propina que deja este jugador para el croupier"></td>
           <td>${r.p ? money(r.p, cur) : ''}</td><td>${r.j ? money(r.j, cur) : ''}</td>
           <td><b class="${r.balance < 0 ? 'neg' : r.balance > 0 ? 'pos' : ''}">${r.balance < 0 ? 'Debe ' + money(-r.balance, cur) : r.balance > 0 ? 'Recibe ' + money(r.balance, cur) : '—'}</b></td><td>${st(r)}</td></tr>`
         )
         .join('')}</tbody></table></div>
-      <p class="small muted">Saldo = premio + jackpot − entradas (buy-in, recompras, add on, re-entry) − fee − otros. En "Otros" va la comida u otros gastos de cada jugador. "Debe" es lo que el jugador tiene que pagar; "Recibe" es lo que se le entrega descontando lo que debía. Esta sección solo la ve el administrador.</p></div>`,
+      <p class="small muted">Saldo = premio + jackpot − entradas (buy-in, recompras, add on, re-entry) − fee − otros − propina. En "Otros" va la comida u otros gastos de cada jugador; en "Propina croupier", lo que cada uno deja para el croupier. "Debe" es lo que el jugador tiene que pagar; "Recibe" es lo que se le entrega descontando lo que debía. Esta sección solo la ve el administrador.</p></div>`,
     bind(root) {
       on(root, '[data-paid]', 'click', (b) =>
         upT(t.id, (x) => {
           x.payments = x.payments || {};
           if (x.payments[b.dataset.paid]) delete x.payments[b.dataset.paid];
           else x.payments[b.dataset.paid] = Date.now();
+        }, false)
+      );
+      on(root, '[data-tip]', 'change', (el) =>
+        upT(t.id, (x) => {
+          x.tips = x.tips || {};
+          const v = Number(el.value) || 0;
+          if (v) x.tips[el.dataset.tip] = v;
+          else delete x.tips[el.dataset.tip];
         }, false)
       );
       on(root, '[data-charge]', 'change', (el) =>
