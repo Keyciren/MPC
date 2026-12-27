@@ -1,5 +1,5 @@
 {
- "version": 161,
+ "version": 162,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6335,6 +6335,34 @@
      "outcome": "out",
      "level": 14,
      "ts": 1798342810004
+    },
+    {
+     "id": "emy5c7s94r8rfgy",
+     "type": "bust",
+     "playerId": "p_andrea",
+     "byPlayerId": "p_miguel",
+     "playerCards": [
+      "Ad",
+      "Qc"
+     ],
+     "byCards": [
+      "Jd",
+      "Js"
+     ],
+     "board": [
+      "Kd",
+      "6h",
+      "7h",
+      "8d",
+      "2s"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_andrea",
+     "notes": "",
+     "image": null,
+     "outcome": "out",
+     "level": 16,
+     "ts": 1798345088524
     }
    ],
    "jackpots": [],
