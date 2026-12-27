@@ -1,5 +1,5 @@
 {
- "version": 157,
+ "version": 158,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6279,6 +6279,34 @@
      "outcome": "out",
      "level": 13,
      "ts": 1798341917001
+    },
+    {
+     "id": "emy5ahzhxzjghmx",
+     "type": "bust",
+     "playerId": "p_joan",
+     "byPlayerId": "pmy4q8e4wreiv5c",
+     "playerCards": [
+      "Kh",
+      "8d"
+     ],
+     "byCards": [
+      "Ac",
+      "9d"
+     ],
+     "board": [
+      "9s",
+      "Kd",
+      "6d",
+      "3d",
+      "As"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_joan",
+     "notes": "",
+     "image": null,
+     "outcome": "out",
+     "level": 14,
+     "ts": 1798342222112
     }
    ],
    "jackpots": [],
@@ -6522,10 +6550,10 @@
    "startedAt": 1798323301290,
    "initialTables": 2,
    "clock": {
-    "level": 13,
+    "level": 14,
     "running": true,
     "remaining": 1380000,
-    "endsAt": 1798342030636
+    "endsAt": 1798343411126
    },
    "finalTableDrawn": true
   }
