@@ -1,5 +1,5 @@
 {
- "version": 151,
+ "version": 152,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6217,6 +6217,22 @@
      "outcome": "out",
      "level": 11,
      "ts": 1798338539186
+    },
+    {
+     "id": "emy58xnm833pqog",
+     "type": "bust",
+     "playerId": "p_pancho",
+     "byPlayerId": null,
+     "playerCards": [],
+     "byCards": [],
+     "board": [],
+     "street": "",
+     "allInPlayerId": "p_pancho",
+     "notes": "Eliminado por Guille, tenia cartas mas altas pero lo distrajo con sus conquistas de Tinder y se confundio y pago sin tener cartas",
+     "image": null,
+     "outcome": "out",
+     "level": 12,
+     "ts": 1798339597596
     }
    ],
    "jackpots": [],
