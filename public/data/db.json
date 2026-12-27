@@ -1,5 +1,5 @@
 {
- "version": 139,
+ "version": 140,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6006,61 +6006,61 @@
     {
      "playerId": "p_andrea",
      "rebuys": 0,
-     "addon": false,
+     "addon": true,
      "luckyLoser": false
     },
     {
      "playerId": "p_andres",
      "rebuys": 0,
-     "addon": false,
+     "addon": true,
      "luckyLoser": false
     },
     {
      "playerId": "p_edgar",
      "rebuys": 0,
-     "addon": false,
+     "addon": true,
      "luckyLoser": false
     },
     {
      "playerId": "p_guillermo",
      "rebuys": 0,
-     "addon": false,
+     "addon": true,
      "luckyLoser": false
     },
     {
      "playerId": "p_joan",
      "rebuys": 2,
-     "addon": false,
+     "addon": true,
      "luckyLoser": false
     },
     {
      "playerId": "p_kc",
-     "rebuys": 0,
-     "addon": false,
+     "rebuys": 2,
+     "addon": true,
      "luckyLoser": false
     },
     {
      "playerId": "p_miguel",
      "rebuys": 3,
-     "addon": false,
+     "addon": true,
      "luckyLoser": false
     },
     {
      "playerId": "p_nadia",
-     "rebuys": 4,
-     "addon": false,
+     "rebuys": 5,
+     "addon": true,
      "luckyLoser": false
     },
     {
      "playerId": "p_pancho",
      "rebuys": 0,
-     "addon": false,
+     "addon": true,
      "luckyLoser": false
     },
     {
      "playerId": "p_serrano",
      "rebuys": 1,
-     "addon": false,
+     "addon": true,
      "luckyLoser": false
     },
     {
@@ -6072,7 +6072,7 @@
     {
      "playerId": "pmy4q7iiyxh7rrh",
      "rebuys": 2,
-     "addon": false,
+     "addon": true,
      "luckyLoser": false
     },
     {
@@ -6090,7 +6090,7 @@
     {
      "playerId": "pmy4q8e4wreiv5c",
      "rebuys": 0,
-     "addon": false,
+     "addon": true,
      "luckyLoser": false
     }
    ],
