@@ -1,5 +1,5 @@
 {
- "version": 155,
+ "version": 156,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6235,6 +6235,22 @@
      "outcome": "out",
      "level": 12,
      "ts": 1798339791471
+    },
+    {
+     "id": "emy59xphgy8fw1c",
+     "type": "bust",
+     "playerId": "pmy4q7iiyxh7rrh",
+     "byPlayerId": "pmy4q8e4wreiv5c",
+     "playerCards": [],
+     "byCards": [],
+     "board": [],
+     "street": "",
+     "allInPlayerId": "pmy4q7iiyxh7rrh",
+     "notes": "El Rafa no ayudó a su madre y la eliminó",
+     "image": null,
+     "outcome": "out",
+     "level": 13,
+     "ts": 1798341272769
     }
    ],
    "jackpots": [],
