@@ -1,5 +1,5 @@
 {
- "version": 158,
+ "version": 159,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6307,6 +6307,34 @@
      "outcome": "out",
      "level": 14,
      "ts": 1798342222112
+    },
+    {
+     "id": "emy5auqxfhm8tgi",
+     "type": "bust",
+     "playerId": "pmy4q7bxb1liq7s",
+     "byPlayerId": "pmy4q8e4wreiv5c",
+     "playerCards": [
+      "9s",
+      "9h"
+     ],
+     "byCards": [
+      "Ac",
+      "Qd"
+     ],
+     "board": [
+      "Qh",
+      "8h",
+      "8d",
+      "7d",
+      "5h"
+     ],
+     "street": "river",
+     "allInPlayerId": "pmy4q7bxb1liq7s",
+     "notes": "",
+     "image": null,
+     "outcome": "out",
+     "level": 14,
+     "ts": 1798342810004
     }
    ],
    "jackpots": [],
