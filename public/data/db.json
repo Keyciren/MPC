@@ -1,5 +1,5 @@
 {
- "version": 156,
+ "version": 157,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6251,6 +6251,34 @@
      "outcome": "out",
      "level": 13,
      "ts": 1798341272769
+    },
+    {
+     "id": "emy5abpili5tz25",
+     "type": "bust",
+     "playerId": "p_nadia",
+     "byPlayerId": "pmy4q7qcokn90g1",
+     "playerCards": [
+      "Ac",
+      "Qh"
+     ],
+     "byCards": [
+      "9h",
+      "9s"
+     ],
+     "board": [
+      "Tc",
+      "8d",
+      "5h",
+      "4h",
+      "Jd"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_nadia",
+     "notes": "",
+     "image": null,
+     "outcome": "out",
+     "level": 13,
+     "ts": 1798341917001
     }
    ],
    "jackpots": [],
