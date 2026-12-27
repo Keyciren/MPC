@@ -1,5 +1,5 @@
 {
- "version": 149,
+ "version": 150,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6201,6 +6201,22 @@
      "outcome": "out",
      "level": 11,
      "ts": 1798338157685
+    },
+    {
+     "id": "emy588cggi8ps45",
+     "type": "bust",
+     "playerId": "p_serrano",
+     "byPlayerId": "pmy4q7bxb1liq7s",
+     "playerCards": [],
+     "byCards": [],
+     "board": [],
+     "street": "",
+     "allInPlayerId": "p_serrano",
+     "notes": "KJ conta 55, Julio, insolentemente aprendio a pedir las cartas como el maestro y le salieron... como el pico... no lo merecia... suerte de principiante, no los invitemos mas, vienen puro  desordenar. Lo bueno es que no me picaran los mosquitos",
+     "image": null,
+     "outcome": "out",
+     "level": 11,
+     "ts": 1798338539186
     }
    ],
    "jackpots": [],
