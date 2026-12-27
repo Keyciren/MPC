@@ -440,3 +440,6 @@ body.tv-mode { background: #06110c; overflow: hidden; }
 .caja-year { background: var(--bg2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font: inherit; }
 .row.between { justify-content: space-between; align-items: flex-end; }
 
+
+.pill.reb { background: var(--blue); }
+.rebuys-tbl td:nth-child(n+2), .rebuys-tbl th:nth-child(n+2) { text-align: center; }

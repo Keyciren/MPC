@@ -82,7 +82,7 @@ import {
   prizePercentsOf,
   defaultPrizeTable,
 } from './logic.js';
-import { prizeCards, prizeTableHtml, importedTournament, badges, clockHtml, clockState, resultsTable, seasonPicker, seasonFromQuery, pointsTableHtml, STATUS } from './views-public.js';
+import { rebuysPanel, prizeCards, prizeTableHtml, importedTournament, badges, clockHtml, clockState, resultsTable, seasonPicker, seasonFromQuery, pointsTableHtml, STATUS } from './views-public.js';
 
 // ---------- utilidades de formularios ----------
 function getPath(obj, path) {
@@ -938,7 +938,7 @@ function liveTab(t) {
     const tb = t.tables.find((x) => x.id === tbId);
     const seat = tb.seats.indexOf(pid) + 1;
     return `<li class="prow">
-      <span class="pn"><span class="seat">${seat}</span>${esc(pname(pid))}${isTableDealer(tb, pid) ? ' <span class="pill dealer">Dealer</span>' : ''}${t.bountyPlayerId === pid ? ' <span class="pill bounty" title="Bounty">🎯</span>' : ''}${e.rebuys ? ` <span class="pill">R${e.rebuys}</span>` : ''}${e.addon ? ' <span class="pill add">A</span>' : ''}${e.luckyLoser ? ' <span class="pill ll">LL</span>' : ''}</span>
+      <span class="pn"><span class="seat">${seat}</span>${esc(pname(pid))}${isTableDealer(tb, pid) ? ' <span class="pill dealer">Dealer</span>' : ''}${t.bountyPlayerId === pid ? ' <span class="pill bounty" title="Bounty">🎯</span>' : ''}${e.rebuys ? ` <span class="pill">R${e.rebuys}</span>` : ''}${e.addon ? ' <span class="pill add">A</span>' : ''}${e.luckyLoser ? ' <span class="pill ll" title="Re-entry">RE</span>' : ''}</span>
       ${
         running
           ? `<span class="pa">
@@ -1013,6 +1013,7 @@ function liveTab(t) {
           .join('')}</div></div>`
       : ''
   }
+  ${rebuysPanel(t)}
   <div class="panel"><h3>Registro de la fecha</h3>${
     evs.length
       ? `<ol class="busts log">${evs

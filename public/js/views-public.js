@@ -263,14 +263,41 @@ function liveTournament(t) {
   <div class="panel"><h3>Mesas</h3><div class="tables">${(t.tables || [])
     .map(
       (tb) => `<div class="felt ${tb.final ? 'final' : ''}"><h4>${tb.final ? 'Mesa final' : 'Mesa ' + tb.number}${tb.dealer ? ` <small>Dealer: ${esc(tb.dealer.playerId ? pname(tb.dealer.playerId) : tb.dealer.name)}</small>` : ''}</h4>
-        <ul class="seats">${tb.seats.map((p, i) => (alive.has(p) ? `<li><span class="seat">${i + 1}</span>${esc(pname(p))}${tb.dealer && tb.dealer.playerId === p ? ' <span class="pill dealer">Dealer</span>' : ''}${t.bountyPlayerId === p ? ' <span class="pill bounty">🎯 Bounty</span>' : ''}</li>` : '')).join('')}</ul></div>`
+        <ul class="seats">${tb.seats.map((p, i) => (alive.has(p) ? `<li><span class="seat">${i + 1}</span>${esc(pname(p))}${tb.dealer && tb.dealer.playerId === p ? ' <span class="pill dealer">Dealer</span>' : ''}${t.bountyPlayerId === p ? ' <span class="pill bounty">🎯 Bounty</span>' : ''}${entryBadges(t, p)}</li>` : '')).join('')}</ul></div>`
     )
     .join('')}</div></div>
+  ${rebuysPanel(t)}
   <div class="panel"><h3>Eliminaciones</h3>${
     outs.length
       ? `<ol class="busts">${outs.map((e, i) => `<li><b>${n - i}°</b> ${esc(pname(e.playerId))} ${e.byPlayerId ? `<span class="muted">por</span> ${esc(pname(e.byPlayerId))}` : ''} ${cardsHtml(e.playerCards, true)} ${e.byCards && e.byCards.length ? 'vs ' + cardsHtml(e.byCards, true) : ''}</li>`).reverse().join('')}</ol>`
       : '<p class="muted">Aún no hay eliminados.</p>'
   }</div></div>`;
+}
+
+// Recompras / add on / re-entry de un jugador, como etiquetas cortas
+export function entryBadges(t, pid, short = false) {
+  const e = (t.entries || []).find((x) => x.playerId === pid);
+  if (!e) return '';
+  if (t.modality === 'rebuy')
+    return `${e.rebuys ? ` <span class="pill reb" title="${e.rebuys} ${e.rebuys === 1 ? 'recompra' : 'recompras'}">R${e.rebuys}</span>` : ''}${e.addon && !short ? ' <span class="pill add" title="Add on">A</span>' : ''}`;
+  return e.luckyLoser ? ' <span class="pill ll" title="Re-entry">RE</span>' : '';
+}
+
+// Tabla con las recompras de cada jugador (incluye a los eliminados)
+export function rebuysPanel(t) {
+  const alive = new Set(alivePlayers(t).map((e) => e.playerId));
+  const rb = t.modality === 'rebuy';
+  const rows = [...(t.entries || [])]
+    .map((e) => ({ e, n: rb ? e.rebuys || 0 : e.luckyLoser ? 1 : 0 }))
+    .sort((a, b) => b.n - a.n || (b.e.addon ? 1 : 0) - (a.e.addon ? 1 : 0) || pname(a.e.playerId).localeCompare(pname(b.e.playerId)));
+  const total = rows.reduce((s, r) => s + r.n, 0);
+  return `<div class="panel"><h3>${rb ? 'Recompras por jugador' : 'Re-entry por jugador'} <small class="muted">${total} en total</small></h3>
+    <div class="table-wrap"><table class="tbl rebuys-tbl"><thead><tr><th>Jugador</th>${rb ? '<th>Recompras</th><th>Add on</th>' : '<th>Re-entry</th>'}<th>Estado</th></tr></thead>
+    <tbody>${rows
+      .map(
+        ({ e, n }) => `<tr class="${alive.has(e.playerId) ? '' : 'dim'}"><td>${esc(pname(e.playerId))}</td>${rb ? `<td><b>${n || '—'}</b></td><td>${e.addon ? '✔' : ''}</td>` : `<td>${n ? '✔' : ''}</td>`}<td>${alive.has(e.playerId) ? 'En juego' : '<span class="muted">Eliminado</span>'}</td></tr>`
+      )
+      .join('')}</tbody></table></div></div>`;
 }
 
 function publicBountyLine(t) {
@@ -447,7 +474,7 @@ export function tvView() {
         <div class="tv-tables" style="--cols:${Math.min(tables.length, 3) || 1}">${tables
           .map(
             ({ tb, seats }) => `<div class="tv-table ${tb.final ? 'final' : ''}"><h3>${tb.final ? 'Mesa final' : 'Mesa ' + tb.number} <small>${seats.length}</small></h3>
-            <ol>${seats.map(({ p, seat }) => `<li><span class="seat">${seat}</span>${esc(pname(p))}${tb.dealer && tb.dealer.playerId === p ? ' <span class="pill dealer">D</span>' : ''}${t.bountyPlayerId === p ? ' 🎯' : ''}</li>`).join('')}</ol></div>`
+            <ol>${seats.map(({ p, seat }) => `<li><span class="seat">${seat}</span>${esc(pname(p))}${tb.dealer && tb.dealer.playerId === p ? ' <span class="pill dealer">D</span>' : ''}${t.bountyPlayerId === p ? ' 🎯' : ''}${entryBadges(t, p, true)}</li>`).join('')}</ol></div>`
           )
           .join('')}</div>
       </aside>
