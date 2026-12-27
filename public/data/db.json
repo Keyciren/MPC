@@ -1,5 +1,5 @@
 {
- "version": 132,
+ "version": 133,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6065,7 +6065,7 @@
     },
     {
      "playerId": "pmy4q7bxb1liq7s",
-     "rebuys": 1,
+     "rebuys": 2,
      "addon": false,
      "luckyLoser": false
     },
