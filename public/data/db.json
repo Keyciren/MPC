@@ -1,5 +1,5 @@
 {
- "version": 163,
+ "version": 164,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6634,10 +6634,10 @@
    "startedAt": 1798323301290,
    "initialTables": 2,
    "clock": {
-    "level": 16,
+    "level": 17,
     "running": true,
     "remaining": 1380000,
-    "endsAt": 1798346171633
+    "endsAt": 1798347552140
    },
    "finalTableDrawn": true
   }
