@@ -1,5 +1,5 @@
 {
- "version": 167,
+ "version": 168,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6704,7 +6704,21 @@
    ],
    "finishedAt": 1798347687443,
    "winnerImage": null,
-   "winnerCards": []
+   "winnerCards": [],
+   "charges": {
+    "pmy4q8e4wreiv5c": 14000,
+    "p_miguel": 11000,
+    "p_guillermo": 11000,
+    "pmy4q7qcokn90g1": 17000,
+    "p_nadia": 9000,
+    "p_joan": 18000,
+    "p_kc": 9000,
+    "p_serrano": 9000,
+    "p_andrea": 9000,
+    "p_andres": 9000,
+    "p_edgar": 9000,
+    "pmy4q7w57eh8n53": 9000
+   }
   }
  ],
  "caja": {
