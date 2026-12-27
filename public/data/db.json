@@ -1,5 +1,5 @@
 {
- "version": 144,
+ "version": 145,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -6108,8 +6108,7 @@
       "p_joan",
       "p_andrea",
       "p_guillermo",
-      "pmy4q8e4wreiv5c",
-      "p_nadia"
+      "pmy4q8e4wreiv5c"
      ]
     },
     {
@@ -6125,11 +6124,41 @@
       "p_serrano",
       "pmy4q7bxb1liq7s",
       "pmy4q7qcokn90g1",
-      "pmy4q7w57eh8n53"
+      "pmy4q7w57eh8n53",
+      "p_nadia"
      ]
     }
    ],
-   "events": [],
+   "events": [
+    {
+     "id": "emy56kr2s5mj9na",
+     "type": "bust",
+     "playerId": "p_edgar",
+     "byPlayerId": "pmy4q7bxb1liq7s",
+     "playerCards": [
+      "Js",
+      "Qs"
+     ],
+     "byCards": [
+      "Ac",
+      "Ts"
+     ],
+     "board": [
+      "Ah",
+      "Jd",
+      "7d",
+      "6c",
+      "5c"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "p_edgar",
+     "notes": "",
+     "image": null,
+     "outcome": "out",
+     "level": 10,
+     "ts": 1798335677823
+    }
+   ],
    "jackpots": [],
    "bonus": [],
    "friendly": true,
