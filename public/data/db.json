@@ -1,5 +1,5 @@
 {
- "version": 166,
+ "version": 167,
  "settings": {
   "clubName": "Poker Marginales",
   "pointTables": {
@@ -5999,7 +5999,7 @@
    "venue": "Colina",
    "modality": "rebuy",
    "type": "normal",
-   "status": "running",
+   "status": "finished",
    "dealerIds": [],
    "trainee": "",
    "entries": [
@@ -6419,6 +6419,34 @@
      "outcome": "out",
      "level": 17,
      "ts": 1798346777877
+    },
+    {
+     "id": "emy5dr8e3w0s6uf",
+     "type": "bust",
+     "playerId": "pmy4q8e4wreiv5c",
+     "byPlayerId": "pmy4q7qcokn90g1",
+     "playerCards": [
+      "8h",
+      "4s"
+     ],
+     "byCards": [
+      "9c",
+      "Td"
+     ],
+     "board": [
+      "9h",
+      "Ts",
+      "4h",
+      "5d",
+      "2c"
+     ],
+     "street": "preflop",
+     "allInPlayerId": "pmy4q8e4wreiv5c",
+     "notes": "",
+     "image": null,
+     "outcome": "out",
+     "level": 18,
+     "ts": 1798347678025
     }
    ],
    "jackpots": [],
@@ -6663,11 +6691,20 @@
    "initialTables": 2,
    "clock": {
     "level": 18,
-    "running": true,
+    "running": false,
     "remaining": 1200000,
     "endsAt": 1798348752631
    },
-   "finalTableDrawn": true
+   "finalTableDrawn": true,
+   "prizePercentsFinal": [
+    39,
+    27,
+    20,
+    14
+   ],
+   "finishedAt": 1798347687443,
+   "winnerImage": null,
+   "winnerCards": []
   }
  ],
  "caja": {
